@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Characters - Ponniyan Kurusathram</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    :root {
+      --primary: #d4af37;
+      --secondary: #8e2d2d;
+      --dark: #1a1a2e;
+      --light: #e6d6b3;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background: 
+        linear-gradient(rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.95)),
+        url("https://images.unsplash.com/photo-1635249279837-5ca2f5c93aec?ixlib=rb-4.0.3") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px;
+      background: rgba(0, 0, 0, 0.7);
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo {
+      font-size: 2.8rem;
+      color: var(--primary);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+      margin-bottom: 10px;
+      font-family: 'Georgia', serif;
+    }
+
+    nav {
+      background: rgba(0, 0, 0, 0.8);
+      padding: 15px 0;
+      margin-top: 15px;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .section-title {
+      color: var(--primary);
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .character-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .character-card {
+      background: linear-gradient(145deg, #2d2d4e, #232340);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-left: 5px solid var(--primary);
+    }
+
+    .character-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+    }
+
+    .character-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .character-icon {
+      font-size: 2.2rem;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .character-names {
+      flex: 1;
+      min-width: 0; /* Prevents text overflow */
+    }
+
+    .character-name {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .character-relation {
+      font-size: 0.85rem;
+      color: var(--light);
+      font-style: italic;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vs {
+      font-weight: bold;
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin: 0 8px;
+      flex-shrink: 0;
+    }
+
+    .character-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .character-side {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .character-side h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .character-side p {
+      color: #e0e0e0;
+      line-height: 1.6;
+      font-size: 0.9rem;
+    }
+
+    .comparison-section {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .comparison-section h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .comparison-section p {
+      color: #e0e0e0;
+      line-height: 1.6;
+      font-size: 0.9rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 40px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+      padding: 12px 24px;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    .back-link:hover {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    @media (max-width: 768px) {
+      .character-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .character-details {
+        grid-template-columns: 1fr;
+      }
+      
+      .container {
+        padding: 15px;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .character-header {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      
+      .vs {
+        order: 3;
+        width: 100%;
+        text-align: center;
+        margin: 5px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Character Comparisons</div>
+    <div>Ponniyin Selvan ↔ Mahabharata</div>
+    
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="characters.html">Characters</a></li>
+        <li><a href="timeline.html">Timeline</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1 class="section-title">Character Parallels - Ponniyin Kurushetram</h1>
+
+    <div class="character-grid">
+      <!-- Character 1 -->
+      <div class="character-card">
+        <div class="character-header">
+          <div class="character-icon"><i class="fas fa-crown"></i></div>
+          <div class="character-names">
+            <div class="character-name">Yudhishthira</div>
+            <div class="character-relation">Dharma Raja</div>
+          </div>
+          <div class="vs">↔</div>
+          <div class="character-names">
+            <div class="character-name">Arulmozhi Varman</div>
+            <div class="character-relation">Ponniyin Selvan</div>
+          </div>
+        </div>
+        <div class="character-details">
+          <div class="character-side">
+            <h3>Yudhishthira (Mahabharata)</h3>
+            <p>Known as Dharmaraja, always followed the path of righteousness. His commitment to truth established the moral foundation of the Pandava cause.</p>
+          </div>
+          <div class="character-side">
+            <h3>Arulmozhi Varman (Ponniyin Selvan)</h3>
+            <p>Demonstrated exceptional dharma through humility and wisdom. His reluctance to claim the throne shows his selfless nature.</p>
+          </div>
+        </div>
+        <div class="comparison-section">
+          <h3>Parallel Analysis</h3>
+          <p>Both represent the ideal of righteous rulership where personal desires are secondary to the welfare of the kingdom. They understand that true kingship is about responsibility and service rather than personal glory.</p>
+        </div>
+      </div>
+
+      <!-- Character 2 -->
+      <div class="character-card">
+        <div class="character-header">
+          <div class="character-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="character-names">
+            <div class="character-name">Bhishma</div>
+            <div class="character-relation">Grandsire Warrior</div>
+          </div>
+          <div class="vs">↔</div>
+          <div class="character-names">
+            <div class="character-name">Periya Pazhuvettarayar</div>
+            <div class="character-relation">Loyal Chancellor</div>
+          </div>
+        </div>
+        <div class="character-details">
+          <div class="character-side">
+            <h3>Bhishma (Mahabharata)</h3>
+            <p>Took a terrible vow of celibacy and service to the throne. Fought for what he knew was wrong out of loyalty to his oath.</p>
+          </div>
+          <div class="character-side">
+            <h3>Periya Pazhuvettarayar (Ponniyin Selvan)</h3>
+            <p>Powerful elder who genuinely believes supporting Madurantaka serves the empire's stability, unaware he's being manipulated.</p>
+          </div>
+        </div>
+        <div class="comparison-section">
+          <h3>Parallel Analysis</h3>
+          <p>Both are tragic figures whose noble intentions are weaponized for destructive purposes. Their loyalty to their vows blinds them to the corruption of the causes they serve.</p>
+        </div>
+      </div>
+
+      <!-- Character 3 -->
+      <div class="character-card">
+        <div class="character-header">
+          <div class="character-icon"><i class="fas fa-venus"></i></div>
+          <div class="character-names">
+            <div class="character-name">Draupadi</div>
+            <div class="character-relation">Wronged Queen</div>
+          </div>
+          <div class="vs">↔</div>
+          <div class="character-names">
+            <div class="character-name">Nandini</div>
+            <div class="character-relation">Pazhuvur Queen</div>
+          </div>
+        </div>
+        <div class="character-details">
+          <div class="character-side">
+            <h3>Draupadi (Mahabharata)</h3>
+            <p>Suffered public humiliation that fueled her desire for revenge. Her vow after disrobing shaped the course of the epic war.</p>
+          </div>
+          <div class="character-side">
+            <h3>Nandini (Ponniyin Selvan)</h3>
+            <p>Transformed from loving woman to "Queen Serpent" after betrayal. Her personal tragedy becomes a weapon against the Chola dynasty.</p>
+          </div>
+        </div>
+        <div class="comparison-section">
+          <h3>Parallel Analysis</h3>
+          <p>Both women suffer humiliation that transforms them into instruments of vengeance. Their personal tragedies become the driving forces behind larger political conflicts.</p>
+        </div>
+      </div>
+
+      <!-- Character 4 -->
+      <div class="character-card">
+        <div class="character-header">
+          <div class="character-icon"><i class="fas fa-fire"></i></div>
+          <div class="character-names">
+            <div class="character-name">Abhimanyu</div>
+            <div class="character-relation">Young Warrior</div>
+          </div>
+          <div class="vs">↔</div>
+          <div class="character-names">
+            <div class="character-name">Aditha Karikalan</div>
+            <div class="character-relation">Crown Prince</div>
+          </div>
+        </div>
+        <div class="character-details">
+          <div class="character-side">
+            <h3>Abhimanyu (Mahabharata)</h3>
+            <p>Young prince who knew how to enter the Chakravyuha but not exit. His courage led to his tragic death in the Kurukshetra war.</p>
+          </div>
+          <div class="character-side">
+            <h3>Aditha Karikalan (Ponniyin Selvan)</h3>
+            <p>Fierce warrior prince haunted by his past. His emotional vulnerabilities make him susceptible to psychological destruction.</p>
+          </div>
+        </div>
+        <div class="comparison-section">
+          <h3>Parallel Analysis</h3>
+          <p>Both are young princes whose courage and warrior skills cannot protect them from their tragic fates. Their stories represent the vulnerability of even the mightiest warriors.</p>
+        </div>
+      </div>
+
+      <!-- Character 5 -->
+      <div class="character-card">
+        <div class="character-header">
+          <div class="character-icon"><i class="fas fa-brain"></i></div>
+          <div class="character-names">
+            <div class="character-name">Krishna</div>
+            <div class="character-relation">Divine Strategist</div>
+          </div>
+          <div class="vs">↔</div>
+          <div class="character-names">
+            <div class="character-name">Azhwarkadiyan Nambi</div>
+            <div class="character-relation">Spy & Philosopher</div>
+          </div>
+        </div>
+        <div class="character-details">
+          <div class="character-side">
+            <h3>Krishna (Mahabharata)</h3>
+            <p>Master strategist who guided the Pandavas through divine wisdom and political acumen without directly fighting.</p>
+          </div>
+          <div class="character-side">
+            <h3>Azhwarkadiyan Nambi (Ponniyin Selvan)</h3>
+            <p>Vaishnava spy whose theological debates mask intelligence activities. Serves as moral compass and information gatherer.</p>
+          </div>
+        </div>
+        <div class="comparison-section">
+          <h3>Parallel Analysis</h3>
+          <p>Both operate as strategic minds working behind the scenes. They understand that some battles are won not with weapons but with wisdom and information.</p>
+        </div>
+      </div>
+
+      <!-- Character 6 -->
+      <div class="character-card">
+        <div class="character-header">
+          <div class="character-icon"><i class="fas fa-chess-queen"></i></div>
+          <div class="character-names">
+            <div class="character-name">Kunti</div>
+            <div class="character-relation">Royal Mother</div>
+          </div>
+          <div class="vs">↔</div>
+          <div class="character-names">
+            <div class="character-name">Kundavai Piratti</div>
+            <div class="character-relation">Chola Princess</div>
+          </div>
+        </div>
+        <div class="character-details">
+          <div class="character-side">
+            <h3>Kunti (Mahabharata)</h3>
+            <p>Mother of the Pandavas who played crucial role in guiding her sons and protecting their interests through wisdom and strategy.</p>
+          </div>
+          <div class="character-side">
+            <h3>Kundavai Piratti (Ponniyin Selvan)</h3>
+            <p>Intelligent princess who masterminds the plan to secure the throne for her brothers through political acumen and strategic alliances.</p>
+          </div>
+        </div>
+        <div class="comparison-section">
+          <h3>Parallel Analysis</h3>
+          <p>Both are royal women who use their intelligence and political understanding to guide and protect their family members, operating as behind-the-scenes strategists.</p>
+        </div>
+      </div>
+
+      <!-- Character 7 -->
+      <div class="character-card">
+        <div class="character-header">
+          <div class="character-icon"><i class="fas fa-water"></i></div>
+          <div class="character-names">
+            <div class="character-name">Duryodhana</div>
+            <div class="character-relation">Ambitious Prince</div>
+          </div>
+          <div class="vs">↔</div>
+          <div class="character-names">
+            <div class="character-name">Madurantaka</div>
+            <div class="character-relation">Uttama Chola's Son</div>
+          </div>
+        </div>
+        <div class="character-details">
+          <div class="character-side">
+            <h3>Duryodhana (Mahabharata)</h3>
+            <p>Driven by jealousy and ambition, he refused to share power with his cousins, leading to the great war of Kurukshetra.</p>
+          </div>
+          <div class="character-side">
+            <h3>Madurantaka (Ponniyin Selvan)</h3>
+            <p>Manipulated by conspirators who use his legitimate claim to the throne to create division within the Chola dynasty.</p>
+          </div>
+        </div>
+        <div class="comparison-section">
+          <h3>Parallel Analysis</h3>
+          <p>Both represent the figurehead of opposition to the rightful heirs. While Duryodhana actively schemes, Madurantaka is more passive, but both become focal points for political conspiracies.</p>
+        </div>
+      </div>
+
+      <!-- Character 8 -->
+      <div class="character-card">
+        <div class="character-header">
+          <div class="character-icon"><i class="fas fa-dragon"></i></div>
+          <div class="character-names">
+            <div class="character-name">Arjuna</div>
+            <div class="character-relation">Peerless Archer</div>
+          </div>
+          <div class="vs">↔</div>
+          <div class="character-names">
+            <div class="character-name">Vallavarayan Vandiyadevan</div>
+            <div class="character-relation">Brave Messenger</div>
+          </div>
+        </div>
+        <div class="character-details">
+          <div class="character-side">
+            <h3>Arjuna (Mahabharata)</h3>
+            <p>Greatest warrior of his time, known for his archery skills and strategic brilliance. Faced moral dilemmas but ultimately fulfilled his dharma.</p>
+          </div>
+          <div class="character-side">
+            <h3>Vallavarayan Vandiyadevan (Ponniyin Selvan)</h3>
+            <p>Brave warrior who serves as messenger between key characters. His loyalty and courage help unravel the conspiracy against the Cholas.</p>
+          </div>
+        </div>
+        <div class="comparison-section">
+          <h3>Parallel Analysis</h3>
+          <p>Both are skilled warriors who serve as crucial links between different factions. Their mobility and bravery make them instrumental in advancing the plot.</p>
+        </div>
+      </div>
+
+      <!-- Character 9 -->
+      <div class="character-card">
+        <div class="character-header">
+          <div class="character-icon"><i class="fas fa-mask"></i></div>
+          <div class="character-names">
+            <div class="character-name">Shakuni</div>
+            <div class="character-relation">Master Manipulator</div>
+          </div>
+          <div class="vs">↔</div>
+          <div class="character-names">
+            <div class="character-name">Ravidasan</div>
+            <div class="character-relation">Conspirator Leader</div>
+          </div>
+        </div>
+        <div class="character-details">
+          <div class="character-side">
+            <h3>Shakuni (Mahabharata)</h3>
+            <p>Master strategist who manipulated the Kauravas from behind the scenes, driven by revenge for his family's suffering.</p>
+          </div>
+          <div class="character-side">
+            <h3>Ravidasan (Ponniyin Selvan)</h3>
+            <p>Leader of the conspirators against the Chola dynasty, motivated by loyalty to the previous regime and personal ambition.</p>
+          </div>
+        </div>
+        <div class="comparison-section">
+          <h3>Parallel Analysis</h3>
+          <p>Both are shadowy figures who orchestrate political turmoil from behind the scenes, using others as pawns in their larger schemes for power and revenge.</p>
+        </div>
+      </div>
+
+      <!-- Character 10 -->
+      <div class="character-card">
+        <div class="character-header">
+          <div class="character-icon"><i class="fas fa-feather-alt"></i></div>
+          <div class="character-names">
+            <div class="character-name">Vidura</div>
+            <div class="character-relation">Wise Counselor</div>
+          </div>
+          <div class="vs">↔</div>
+          <div class="character-names">
+            <div class="character-name">Aniruddha Brahmarayar</div>
+            <div class="character-relation">Prime Minister</div>
+          </div>
+        </div>
+        <div class="character-details">
+          <div class="character-side">
+            <h3>Vidura (Mahabharata)</h3>
+            <p>Wise minister who consistently offered sound advice that was often ignored. Represented the voice of reason in the Kaurava court.</p>
+          </div>
+          <div class="character-side">
+            <h3>Aniruddha Brahmarayar (Ponniyin Selvan)</h3>
+            <p>Experienced prime minister who tries to maintain stability in the Chola empire while navigating complex political intrigues.</p>
+          </div>
+        </div>
+        <div class="comparison-section">
+          <h3>Parallel Analysis</h3>
+          <p>Both serve as experienced counselors trying to guide their rulers through treacherous political waters, often finding their wise counsel overlooked in favor of more dramatic solutions.</p>
+        </div>
+      </div>
+
+      <!-- Character 11 - New -->
+      <div class="character-card">
+        <div class="character-header">
+          <div class="character-icon"><i class="fas fa-gem"></i></div>
+          <div class="character-names">
+            <div class="character-name">Karna</div>
+            <div class="character-relation">Tragic Hero</div>
+          </div>
+          <div class="vs">↔</div>
+          <div class="character-names">
+            <div class="character-name">Sendhan Amudhan</div>
+            <div class="character-relation">Physician</div>
+          </div>
+        </div>
+        <div class="character-details">
+          <div class="character-side">
+            <h3>Karna (Mahabharata)</h3>
+            <p>Born to royalty but raised as a charioteer's son. His loyalty to Duryodhana despite knowing his faults shows his complex moral character.</p>
+          </div>
+          <div class="character-side">
+            <h3>Sendhan Amudhan (Ponniyin Selvan)</h3>
+            <p>Simple physician with a pure heart who helps others without expectation of reward, representing innocence amidst political intrigue.</p>
+          </div>
+        </div>
+        <div class="comparison-section">
+          <h3>Parallel Analysis</h3>
+          <p>Both characters represent different aspects of nobility - Karna's tragic nobility born of circumstance, and Sendhan Amudhan's innate moral nobility.</p>
+        </div>
+      </div>
+
+      <!-- Character 12 - New -->
+      <div class="character-card">
+        <div class="character-header">
+          <div class="character-icon"><i class="fas fa-dove"></i></div>
+          <div class="character-names">
+            <div class="character-name">Subhadra</div>
+            <div class="character-relation">Gentle Princess</div>
+          </div>
+          <div class="vs">↔</div>
+          <div class="character-names">
+            <div class="character-name">Vanathi</div>
+            <div class="character-relation">Kodumbalur Princess</div>
+          </div>
+        </div>
+        <div class="character-details">
+          <div class="character-side">
+            <h3>Subhadra (Mahabharata)</h3>
+            <p>Sister of Krishna who married Arjuna. Known for her gentle nature and devotion, she represents feminine grace and loyalty.</p>
+          </div>
+          <div class="character-side">
+            <h3>Vanathi (Ponniyin Selvan)</h3>
+            <p>Timid princess who develops deep affection for Arulmozhi Varman. Her character grows from fragility to strength through her experiences.</p>
+          </div>
+        </div>
+        <div class="comparison-section">
+          <h3>Parallel Analysis</h3>
+          <p>Both represent the gentle, devoted feminine ideal in their respective epics, showing how love and devotion can coexist with strength of character.</p>
+        </div>
+      </div>
+
+      <!-- Character 13 - New -->
+      <div class="character-card">
+        <div class="character-header">
+          <div class="character-icon"><i class="fas fa-chess-knight"></i></div>
+          <div class="character-names">
+            <div class="character-name">Dronacharya</div>
+            <div class="character-relation">Royal Teacher</div>
+          </div>
+          <div class="vs">↔</div>
+          <div class="character-names">
+            <div class="character-name">Parthibendra Pallava</div>
+            <div class="character-relation">Loyal Commander</div>
+          </div>
+        </div>
+        <div class="character-details">
+          <div class="character-side">
+            <h3>Dronacharya (Mahabharata)</h3>
+            <p>Master archer and teacher to both Pandavas and Kauravas. His complex loyalties reflect the moral ambiguities of the epic.</p>
+          </div>
+          <div class="character-side">
+            <h3>Parthibendra Pallava (Ponniyin Selvan)</h3>
+            <p>Loyal military commander who serves the Chola empire with dedication, representing the ideal of selfless service to the kingdom.</p>
+          </div>
+        </div>
+        <div class="comparison-section">
+          <h3>Parallel Analysis</h3>
+          <p>Both represent the military elite whose loyalty and expertise are essential to their respective kingdoms, yet face complex moral choices.</p>
+        </div>
+      </div>
+
+      <!-- Character 14 - New -->
+      <div class="character-card">
+        <div class="character-header">
+          <div class="character-icon"><i class="fas fa-scroll"></i></div>
+          <div class="character-names">
+            <div class="character-name">Sanjaya</div>
+            <div class="character-relation">Royal Messenger</div>
+          </div>
+          <div class="vs">↔</div>
+          <div class="character-names">
+            <div class="character-name">Poonkuzhali</div>
+            <div class="character-relation">Boat Woman</div>
+          </div>
+        </div>
+        <div class="character-details">
+          <div class="character-side">
+            <h3>Sanjaya (Mahabharata)</h3>
+            <p>Trusted charioteer and messenger of Dhritarashtra who narrates the Bhagavad Gita. His role as observer and messenger is crucial.</p>
+          </div>
+          <div class="character-side">
+            <h3>Poonkuzhali (Ponniyin Selvan)</h3>
+            <p>Independent boat woman who plays a key role in rescuing Arulmozhi Varman. Her knowledge of the seas makes her invaluable.</p>
+          </div>
+        </div>
+        <div class="comparison-section">
+          <h3>Parallel Analysis</h3>
+          <p>Both serve as crucial connectors between different parts of their respective stories, using their unique skills to facilitate important events.</p>
+        </div>
+      </div>
+
+      <!-- Character 15 - New -->
+      <div class="character-card">
+        <div class="character-header">
+          <div class="character-icon"><i class="fas fa-fist-raised"></i></div>
+          <div class="character-names">
+            <div class="character-name">Bhima</div>
+            <div class="character-relation">Mighty Warrior</div>
+          </div>
+          <div class="vs">↔</div>
+          <div class="character-names">
+            <div class="character-name">Kandan Maran</div>
+            <div class="character-relation">Kodumbalur Warrior</div>
+          </div>
+        </div>
+        <div class="character-details">
+          <div class="character-side">
+            <h3>Bhima (Mahabharata)</h3>
+            <p>Incredibly strong Pandava known for his physical power and loyalty. His raw strength often provides the muscle behind Pandava strategies.</p>
+          </div>
+          <div class="character-side">
+            <h3>Kandan Maran (Ponniyin Selvan)</h3>
+            <p>Brave Kodumbalur warrior known for his martial prowess and loyalty to the Chola cause. Represents military strength and honor.</p>
+          </div>
+        </div>
+        <div class="comparison-section">
+          <h3>Parallel Analysis</h3>
+          <p>Both embody physical strength and martial excellence, serving as the powerful arms of their respective causes while maintaining strong moral compasses.</p>
+        </div>
+      </div>
+            <!-- Character 16 - New -->
+      <div class="character-card">
+        <div class="character-header">
+          <div class="character-icon"><i class="fas fa-balance-scale"></i></div>
+          <div class="character-names">
+            <div class="character-name">Dhritarashtra</div>
+            <div class="character-relation">Blind King</div>
+          </div>
+          <div class="vs">↔</div>
+          <div class="character-names">
+            <div class="character-name">Sundara Chola</div>
+            <div class="character-relation">Ailing Emperor</div>
+          </div>
+        </div>
+        <div class="character-details">
+          <div class="character-side">
+            <h3>Dhritarashtra (Mahabharata)</h3>
+            <p>Blind king whose inability to control his sons and partiality towards Duryodhana led to the great war. His physical blindness mirrored his moral blindness.</p>
+          </div>
+          <div class="character-side">
+            <h3>Sundara Chola (Ponniyin Selvan)</h3>
+            <p>Ailing emperor whose physical weakness creates a power vacuum and succession crisis. His inability to actively rule allows conspiracies to flourish.</p>
+          </div>
+        </div>
+        <div class="comparison-section">
+          <h3>Parallel Analysis</h3>
+          <p>Both rulers represent the dangers of weakened leadership. Dhritarashtra's moral blindness and Sundara Chola's physical frailty both create conditions where ambitious factions can manipulate the succession for their own ends.</p>
+        </div>
+      </div>
+    </div>
+
+    <a href="index.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+  </div>
+</body>
+</html>

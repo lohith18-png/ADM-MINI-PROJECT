@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Prince and the Sea of Fire</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    :root {
+      --primary: #d4af37;
+      --secondary: #8e2d2d;
+      --dark: #1a1a2e;
+      --light: #e6d6b3;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background: 
+        linear-gradient(rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.95)),
+        url("https://images.unsplash.com/photo-1635249279837-5ca2f5c93aec?ixlib=rb-4.0.3") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px;
+      background: rgba(0, 0, 0, 0.7);
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo {
+      font-size: 2.8rem;
+      color: var(--primary);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+      margin-bottom: 10px;
+      font-family: 'Georgia', serif;
+    }
+
+    .story-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    .chapter-content {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      max-height: 500px;
+      overflow-y: auto;
+      border-left: 4px solid var(--primary);
+    }
+
+    .chapter-content h2 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .chapter-content p {
+      margin-bottom: 1.5rem;
+      text-align: justify;
+      font-size: 1.1rem;
+    }
+
+    .languages {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 1rem;
+      border: 2px solid var(--primary);
+      cursor: pointer;
+      background: transparent;
+      color: var(--primary);
+      border-radius: 8px;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    .lang-btn:hover {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    .audio-controls {
+      display: flex;
+      gap: 1rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .voice-btn {
+      padding: 1rem 2rem;
+      background: var(--secondary);
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .voice-btn:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .voice-btn.pause {
+      background: #2d5c8e;
+    }
+
+    .voice-btn.stop {
+      background: #8e2d2d;
+    }
+
+    .audio-player {
+      width: 100%;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .audio-player.active {
+      display: block;
+    }
+
+    .audio-info {
+      text-align: center;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .audio-status {
+      text-align: center;
+      margin-top: 0.5rem;
+      color: var(--light);
+      font-style: italic;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 20px;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    .back-link:hover {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    /* Enhanced scrollbar for better readability */
+    .chapter-content::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .chapter-content::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+    }
+
+    .chapter-content::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .chapter-content::-webkit-scrollbar-thumb:hover {
+      background: #b8941f;
+    }
+
+    @media (max-width: 768px) {
+      .story-container {
+        margin: 1rem;
+        padding: 1.5rem;
+      }
+      
+      .chapter-content {
+        padding: 1.5rem;
+        max-height: 400px;
+      }
+      
+      .languages {
+        flex-direction: column;
+      }
+      
+      .lang-btn {
+        min-width: auto;
+      }
+      
+      .logo {
+        font-size: 2.2rem;
+      }
+      
+      .audio-controls {
+        flex-direction: column;
+      }
+      
+      .voice-btn {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 15px;
+      }
+      
+      .logo {
+        font-size: 1.8rem;
+      }
+      
+      .story-container {
+        padding: 1rem;
+      }
+      
+      .chapter-content {
+        padding: 1rem;
+        max-height: 350px;
+      }
+      
+      .voice-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">The Prince and the Sea of Fire</div>
+    <div>Abhimanyu ↔ Aditha Karikalan</div>
+  </header>
+
+  <div class="story-container">
+    <div class="chapter-content" id="storyText">
+      <!-- Content will be loaded here by JavaScript -->
+    </div>
+
+    <div class="languages">
+      <button class="lang-btn active" onclick="showStory('english')">English</button>
+      <button class="lang-btn" onclick="showStory('tamil')">தமிழ்</button>
+    </div>
+
+    <div class="audio-controls">
+      <button class="voice-btn" id="englishPlayBtn" onclick="playVoice('english')">
+        <i class="fas fa-volume-up"></i> Listen in English
+      </button>
+      <button class="voice-btn" id="tamilPlayBtn" onclick="playVoice('tamil')">
+        <i class="fas fa-volume-up"></i> தமிழில் கேளுங்கள்
+      </button>
+      <button class="voice-btn pause" id="pauseBtn" onclick="pauseVoice()" style="display: none;">
+        <i class="fas fa-pause"></i> Pause
+      </button>
+      <button class="voice-btn stop" id="stopBtn" onclick="stopVoice()" style="display: none;">
+        <i class="fas fa-stop"></i> Stop
+      </button>
+    </div>
+
+    <div class="audio-player" id="audioPlayer">
+      <div class="audio-info" id="audioInfo">Now Playing: English Version</div>
+      <audio id="audioElement" controls style="width: 100%;">
+        Your browser does not support the audio element.
+      </audio>
+      <div class="audio-status" id="audioStatus"></div>
+    </div>
+
+    <a href="index.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+  </div>
+
+  <script>
+    const stories = {
+      english: `
+        <h2>The Prince and the Sea of Fire</h2>
+        <p>This chapter centers on Arulmozhi Varman's transformative journey and the literal and metaphorical fires that forge his destiny, creating the most dramatic Kurukhshetram between human vulnerability and divine protection.</p>
+
+        <p>The chapter opens with Arulmozhi in Lanka, where we see his unique leadership style that already marks him as different from traditional rulers. His Kurukhshetram here is subtle but profound - the conflict between his personal humility and the growing public perception of his divine nature. He treats soldiers as equals, shares their hardships, and demonstrates a wisdom beyond his years, all while insisting he's just an ordinary prince doing his duty.</p>
+
+        <p>Vandiyadevan's arrival brings the mainland's political storms to Lanka's shores, and we see Arulmozhi's first test in the larger Kurukhshetram. His calm reception of Kundavai's warning, his thoughtful assessment of the situation, and his concern for his father's health reveal a leader who puts others before himself. This selflessness becomes both his greatest strength and his greatest vulnerability.</p>
+
+        <p>The attempts on Arulmozhi's life in Lanka create smaller Kurukhshetrams where his survival depends on both human loyalty and what appears to be divine intervention. Each assassination attempt foiled by seemingly chance occurrences starts building the legend of the protected prince, the future emperor watched over by the gods.</p>
+
+        <p>The decision to return to the mainland sets the stage for the chapter's central Kurukhshetram - the confrontation with the elemental fury of the sea. The storm that descends upon their ship isn't merely a natural phenomenon but becomes the ultimate testing ground for Arulmozhi's destiny. The "sea of fire" metaphor operates on multiple levels: the literal fire of lightning in the storm, the fiery determination of those trying to save him, and the metaphorical fire of purification through which the prince must pass.</p>
+
+        <p>As the ship breaks apart in the cyclone, we witness multiple small Kurukhshetrams of courage and sacrifice. Soldiers give their lives trying to protect the prince, sailors perform impossible feats of seamanship, and Vandiyadevan demonstrates why he's the perfect companion for such trials. Each character reveals their essential nature in the face of almost certain death.</p>
+
+        <p>The moment when Arulmozhi is swept into the raging sea represents the ultimate test of his Kurukhshetram - the complete surrender of human control to divine will. His calm acceptance of possible death, his lack of panic, and his almost spiritual detachment in the face of annihilation mark him as someone touched by grace.</p>
+
+        <p>Poonguzhali's heroic rescue mission creates its own Kurukhshetram - the battle between human love and elemental fury. Her superhuman swim through the storm, her unerring instinct in finding the unconscious prince, and her determined struggle to bring him to safety represent the power of devotion overcoming impossible odds. She becomes the human instrument of divine protection, the embodiment of the people's love for their future ruler.</p>
+
+        <p>The aftermath of the storm, when everyone believes Arulmozhi has drowned, creates emotional Kurukhshetrams across the empire. Kundavai's desperate hope warring with despair, Vanathi's fragile strength facing ultimate test, the conspirators' premature triumph, and the common people's spontaneous mourning - all show how one prince's fate affects thousands of lives.</p>
+
+        <p>When the truth emerges that Arulmozhi has been saved, the legend of "Ponniyin Selvan" is born. This isn't merely a political development but a spiritual transformation that changes the nature of the entire Kurukhshetram. The prince is no longer just a contender for the throne but becomes a symbol of divine favor, a living legend whose survival seems miraculous.</p>
+
+        <p>The chapter explores how this transformation affects all the characters. For Arulmozhi, it creates a new Kurukhshetram between his humble self-perception and the divine identity being thrust upon him by the people. For his supporters, it provides spiritual validation of their cause. For his enemies, it creates the terrifying prospect of fighting not just a prince but what appears to be a divinely protected destiny.</p>
+
+        <p>The "sea of fire" thus becomes the crucible where Arulmozhi's personal Kurukhshetram transforms into something larger - a cosmic battle where human ambition confronts divine will. His survival isn't just physical but symbolic, representing the resilience of righteous dharma against all forms of destruction.</p>
+
+        <p>The chapter ends with Arulmozhi safely on land, now carrying not just political responsibilities but the weight of a legend. As he prepares to face the human conspiracies awaiting him, both he and the reader understand that the Kurukhshetram has expanded beyond political succession to encompass the very nature of kingship, destiny, and divine protection in the Chola empire.</p>
+      `,
+      tamil: `
+        <h2>இளவரசன் மற்றும் நெருப்புக் கடல்</h2>
+        <p>இந்த அத்தியாயம் அருள்மொழிவர்மனின் மாற்றும் பயணத்தையும், அவரது விதியை உருவாக்கும் அகராதி மற்றும் உருவக தீக்களங்களையும் மையமாகக் கொண்டுள்ளது, இது மனித பாதிப்பு மற்றும் தெய்வீக பாதுகாப்புக்கு இடையே மிகவும் வியத்தகு குருசேத்திரத்தை உருவாக்குகிறது.</p>
+
+        <p>இந்த அத்தியாயம் இலங்கையில் அருள்மொழியுடன் தொடங்குகிறது, அங்கு நாம் அவரது தனித்துவமான தலைமை பாணியைக் காண்கிறோம், இது ஏற்கனவே அவரை பாரம்பரிய ஆட்சியாளர்களிலிருந்து வேறுபடுத்துகிறது. இங்குள்ள அவரது குருசேத்திரம் நுட்பமானது ஆனால் ஆழமானது - அவரது தனிப்பட்ட தாழ்மைக்கும், அவரது தெய்வீக தன்மை குறித்த பொதுமக்களின் வளர்ந்து வரும் கருத்துக்கும் இடையிலான மோதல். அவர் சிப்பாய்களை சமமாக நடத்துகிறார், அவர்களின் கஷ்டங்களை பகிர்ந்து கொள்கிறார், மேலும் தனது வயதை தாண்டிய ஞானத்தை நிரூபிக்கிறார், அனைத்தும் அவர் தனது கடமையை செய்யும் ஒரு சாதாரண இளவரசர் என்று வலியுறுத்துகிறார்.</p>
+
+        <p>வண்டியாதேவனின் வருகை நிலப்பகுதியின் அரசியல் புயல்களை இலங்கையின் கரைகளுக்கு கொண்டு வருகிறது, மேலும் பெரிய குருசேத்திரத்தில் அருள்மொழியின் முதல் சோதனையை நாம் காண்கிறோம். குந்தவையின் எச்சரிக்கையை அவர் அமைதியாக ஏற்றுக்கொள்வது, நிலைமையைப் பற்றிய அவரது சிந்தனையான மதிப்பீடு, மற்றும் அவரது தந்தையின் ஆரோக்கியம் குறித்த கவலை, மற்றவர்களை தன்னை விட முன்னால் வைக்கும் ஒரு தலைவரை வெளிப்படுத்துகிறது. இந்த நன்னோக்கம் அவரது மிகப்பெரிய வலிமையாகவும் மிகப்பெரிய பலவீனமாகவும் மாறுகிறது.</p>
+
+        <p>இலங்கையில் அருள்மொழியின் வாழ்க்கையில் முயற்சிகள் சிறிய குருசேத்திரங்களை உருவாக்குகின்றன, அங்கு அவரது பிழைப்பு மனித விசுவாசம் மற்றும் தெய்வீக தலையீடு போன்ற தோன்றும் இரண்டையும் சார்ந்துள்ளது. வெளிப்படையாக தற்செயல் நிகழ்வுகளால் தடுக்கப்பட்ட ஒவ்வொரு படுகொலை முயற்சியும் பாதுகாக்கப்பட்ட இளவரசர், கடவுள்களால் கண்காணிக்கப்படும் எதிர்கால பேரரசர் என்ற பழம்பெரும் கதையை உருவாக்கத் தொடங்குகிறது.</p>
+
+        <p>மீண்டும் நிலப்பகுதிக்குத் திரும்ப முடிவு செய்வது அத்தியாயத்தின் மைய குருசேத்திரத்திற்கான மேடையை அமைக்கிறது - கடலின் அடிப்படை கோபத்துடன் மோதல். அவர்களின் கப்பலில் இறங்கும் புயல் ஒரு இயற்கை நிகழ்வு மட்டுமல்ல, ஆனால் அருள்மொழியின் விதிக்கான இறுதி சோதனை மைதானமாக மாறுகிறது. "நெருப்புக் கடல்" உருவகம் பல நிலைகளில் செயல்படுகிறது: புயலில் மின்னலின் அகராதி நெருப்பு, அவரைக் காப்பாற்ற முயற்சிக்கும்வர்களின் உறுதியான உறுதி, மற்றும் இளவரசர் கடந்து செல்ல வேண்டிய தூய்மைப்படுத்தலின் உருவக நெருப்பு.</p>
+
+        <p>கப்பல் சூறாவளியில் உடைந்து போகும் போது, தைரியம் மற்றும் தியாகத்தின் பல சிறிய குருசேத்திரங்களை நாம் காண்கிறோம். இளவரசரைப் பாதுகாக்க முயன்று சிப்பாய்கள் தங்கள் உயிர்களைக் கொடுக்கிறார்கள், கப்பலோட்டிகள் சாத்தியமற்ற கப்பல் திறன்களைச் செய்கிறார்கள், மற்றும் வண்டியாதேவன் அத்தகைய சோதனைகளுக்கு ஏன் சரியான துணையாக இருக்கிறார் என்பதை நிரூபிக்கிறார். கிட்டத்தட்ட உறுதியான மரணத்தை எதிர்கொள்ளும் ஒவ்வொரு கதாபாத்திரமும் அவர்களின் அத்தியாவசிய இயல்பை வெளிப்படுத்துகிறது.</p>
+
+        <p>அருள்மொழி கொந்தளிக்கும் கடலில் வீசப்படும் தருணம் அவரது குருசேத்திரத்தின் இறுதி சோதனையை பிரதிநிதித்துவப்படுத்துகிறது - மனித கட்டுப்பாட்டின் முழுமையான சரணடைதல் தெய்வீக விருப்பம். சாத்தியமான மரணத்தை அவர் அமைதியாக ஏற்றுக்கொள்வது, பீதி இல்லாதது, மற்றும் அழிவை எதிர்கொள்ளும் போது கிட்டத்தட்ட ஆன்மீக பற்றின்மை ஆகியவை கருணையால் தொடப்பட்ட ஒருவராக அவரைக் குறிக்கின்றன.</p>
+
+        <p>பூங்குழலியின் வீர மீட்பு பணி அதன் சொந்த குருசேத்திரத்தை உருவாக்குகிறது - மனித காதல் மற்றும் அடிப்படை கோபத்திற்கு இடையிலான போர். புயல் வழியாக அவளது மீமனித நீச்சல், unconscious ஷரில்லா இளவரசரைக் கண்டுபிடிப்பதில் அவளது தவறாத உள்ளுணர்வு, மற்றும் அவரைப் பாதுகாப்பிற்குக் கொண்டு வருவதற்கான அவளது உறுதியான போராட்டம் ஆகியவை சாத்தியமற்ற அடிக்குறிகளைக் கடந்து பக்தியின் சக்தியைப் பிரதிநிதித்துவப்படுத்துகின்றன. அவள் தெய்வீக பாதுகாப்பின் மனித கருவியாக, எதிர்கால ஆட்சியாளருக்கான மக்களின் காதலின் உருவகமாக மாறுகிறாள்.</p>
+
+        <p>புயலுக்குப் பிந்தைய, அருள்மொழி மூழ்கடிக்கப்பட்டார் என்று அனைவரும் நம்பும் போது, பேரரசு முழுவதும் உணர்ச்சி குருசேத்திரங்களை உருவாக்குகிறது. குந்தவையின் தீவிரமான நம்பிக்கை விரக்தியுடன் போராடுவது, வனதியின் பலவீனமான வலிமை இறுதி சோதனையை எதிர்கொள்வது, சதிகாரர்களின் முன்கூட்டிய வெற்றி, மற்றும் பொதுமக்களின் தன்னிச்சையான துக்கம் - அனைத்தும் ஒரு இளவரசரின் விதி எவ்வாறு ஆயிரக்கணக்கான உயிர்களை பாதிக்கிறது என்பதைக் காட்டுகின்றன.</p>
+
+        <p>அருள்மொழி காப்பாற்றப்பட்டது என்ற உண்மை வெளிப்படும் போது, "பொன்னியின் செல்வன்" என்ற பழம்பெரும் கதை பிறக்கிறது. இது ஒரு அரசியல் முன்னேற்றம் மட்டுமல்ல, ஆனால் முழு குருசேத்திரத்தின் தன்மையை மாற்றும் ஒரு ஆன்மீக மாற்றம். இளவரசர் இனி சிம்மாசனத்திற்கான போட்டியாளர் மட்டுமல்ல, ஆனால் தெய்வீக அனுகூலத்தின் சின்னமாக, அதிசயமாகத் தோன்றும் பிழைப்புடன் ஒரு வாழும் பழம்பெரும் கதையாக மாறுகிறார்.</p>
+
+        <p>இந்த மாற்றம் அனைத்து கதாபாத்திரங்களையும் எவ்வாறு பாதிக்கிறது என்பதை இந்த அத்தியாயம் ஆராய்கிறது. அருள்மொழிக்கு, இது அவரது தாழ்மையான சுய-கருத்து மற்றும் மக்களால் அவர்மீது தள்ளப்படும் தெய்வீக அடையாளத்திற்கு இடையே ஒரு புதிய குருசேத்திரத்தை உருவாக்குகிறது. அவரது ஆதரவாளர்களுக்கு, இது அவர்களின் காரணத்திற்கு ஆன்மீக சரிபார்ப்பை வழங்குகிறது. அவரது எதிரிகளுக்கு, இது ஒரு இளவரசரை மட்டும் போராடுவதற்கு மட்டுமல்ல, ஆனால் ஒரு தெய்வீகமாக பாதுகாக்கப்படும் விதி போன்ற தோற்றத்தை உருவாக்குகிறது.</p>
+
+        <p>இவ்வாறு "நெருப்புக் கடல்" அருள்மொழியின் தனிப்பட்ட குருசேத்திரம் பெரியதாக மாறும் புடம் போடும் கலமாக மாறுகிறது - ஒரு காஸ்மிக் போர், அங்கு மனித லட்சியம் தெய்வீக விருப்பத்தை எதிர்கொள்கிறது. அவரது பிழைப்பு உடல் ரீதியாக மட்டுமல்ல, அனைத்து வகையான அழிவுகளுக்கும் எதிரான நேர்மையான தர்மத்தின் நெகிழ்வுத்தன்மையை பிரதிநிதித்துவப்படுத்துகிறது.</p>
+
+        <p>இந்த அத்தியாயம் அருள்மொழி பாதுகாப்பாக நிலத்தில் இருப்பதுடன் முடிகிறது, இப்போது அரசியல் பொறுப்புகளை மட்டும் சுமந்து செல்லவில்லை, ஆனால் ஒரு பழம்பெரும் கதையின் எடை. அவரை எதிர்பார்க்கும் மனித சதித்திட்டங்களை எதிர்கொள்ள அவர் தயாராகும் போது, அவரும் வாசகரும் குருசேத்திரம் அரசியல் வாரிசுரிமையை தாண்டி விரிவடைந்துள்ளது என்பதை புரிந்துகொள்கிறார்கள், இது சோழ பேரரசில் அரசாட்சி, விதி மற்றும் தெய்வீக பாதுகாப்பின் இயல்பை உள்ளடக்கியது.</p>
+      `
+    };
+
+    // Audio elements
+    let currentAudio = null;
+    let isPaused = false;
+    let currentLanguage = 'english';
+
+    function showStory(lang) {
+      document.getElementById('storyText').innerHTML = stories[lang];
+      currentLanguage = lang;
+      
+      // Update active button
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      
+      // Stop any playing audio
+      stopVoice();
+    }
+
+    function playVoice(lang) {
+      // Stop any currently playing audio
+      stopVoice();
+      
+      currentLanguage = lang;
+      
+      if (lang === 'english') {
+        // Use text-to-speech for English
+        const storyText = document.getElementById('storyText').textContent;
+        const msg = new SpeechSynthesisUtterance(storyText);
+        msg.lang = 'en-US';
+        msg.rate = 0.8;
+        msg.pitch = 1;
+        
+        // Show audio controls
+        document.getElementById('audioPlayer').classList.remove('active');
+        document.getElementById('pauseBtn').style.display = 'inline-flex';
+        document.getElementById('stopBtn').style.display = 'inline-flex';
+        
+        // Update audio info
+        document.getElementById('audioInfo').textContent = 'Now Playing: English Version (Text-to-Speech)';
+        document.getElementById('audioStatus').textContent = 'Using browser text-to-speech';
+        
+        // Store reference to current speech
+        currentAudio = msg;
+        
+        // Speak the text
+        speechSynthesis.speak(msg);
+      } else if (lang === 'tamil') {
+        // Try multiple audio file locations for Tamil
+        const audioPlayer = document.getElementById('audioElement');
+        
+        // Try different possible file locations
+        const audioFiles = [
+          'tamil_chapter4.mp3',
+          'audio/tamil_chapter4.mp3',
+          'assets/tamil_chapter4.mp3',
+          'sounds/tamil_chapter4.mp3'
+        ];
+        
+        let audioFound = false;
+        
+        // Test each file location
+        for (let file of audioFiles) {
+          const testAudio = new Audio();
+          testAudio.src = file;
+          testAudio.addEventListener('canplaythrough', function() {
+            audioPlayer.src = file;
+            audioFound = true;
+            startTamilAudio(audioPlayer);
+          });
+          testAudio.addEventListener('error', function() {
+            // Try next file
+          });
+        }
+        
+        if (!audioFound) {
+          // If no audio file found, use text-to-speech as fallback
+          document.getElementById('audioStatus').textContent = 'Audio file not found. Using text-to-speech instead.';
+          const storyText = document.getElementById('storyText').textContent;
+          const msg = new SpeechSynthesisUtterance(storyText);
+          msg.lang = 'ta-IN';
+          msg.rate = 0.8;
+          msg.pitch = 1;
+          
+          // Select Tamil voice if available
+          const voices = speechSynthesis.getVoices();
+          const tamilVoice = voices.find(v => v.lang === 'ta-IN' || v.lang.includes('Tamil'));
+          if (tamilVoice) {
+            msg.voice = tamilVoice;
+          }
+          
+          currentAudio = msg;
+          speechSynthesis.speak(msg);
+        }
+      }
+      
+      isPaused = false;
+      updateButtonStates();
+    }
+
+    function startTamilAudio(audioPlayer) {
+      // Show audio player
+      document.getElementById('audioPlayer').classList.add('active');
+      document.getElementById('pauseBtn').style.display = 'inline-flex';
+      document.getElementById('stopBtn').style.display = 'inline-flex';
+      
+      // Update audio info
+      document.getElementById('audioInfo').textContent = 'Now Playing: Tamil Version (Audio File)';
+      document.getElementById('audioStatus').textContent = 'Playing from audio file';
+      
+      // Store reference to current audio
+      currentAudio = audioPlayer;
+      
+      // Play the audio
+      audioPlayer.play().catch(error => {
+        document.getElementById('audioStatus').textContent = 'Click play button in audio player to start playback';
+      });
+    }
+
+    function pauseVoice() {
+      if (currentLanguage === 'english') {
+        if (isPaused) {
+          speechSynthesis.resume();
+          isPaused = false;
+        } else {
+          speechSynthesis.pause();
+          isPaused = true;
+        }
+      } else if (currentLanguage === 'tamil') {
+        if (currentAudio instanceof HTMLAudioElement) {
+          if (currentAudio.paused) {
+            currentAudio.play();
+            isPaused = false;
+          } else {
+            currentAudio.pause();
+            isPaused = true;
+          }
+        } else {
+          // Text-to-speech fallback
+          if (isPaused) {
+            speechSynthesis.resume();
+            isPaused = false;
+          } else {
+            speechSynthesis.pause();
+            isPaused = true;
+          }
+        }
+      }
+      
+      updateButtonStates();
+    }
+
+    function stopVoice() {
+      if (currentLanguage === 'english' || (currentLanguage === 'tamil' && !(currentAudio instanceof HTMLAudioElement))) {
+        speechSynthesis.cancel();
+      } else if (currentLanguage === 'tamil' && currentAudio instanceof HTMLAudioElement) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+      
+      // Hide controls
+      document.getElementById('pauseBtn').style.display = 'none';
+      document.getElementById('stopBtn').style.display = 'none';
+      document.getElementById('audioPlayer').classList.remove('active');
+      document.getElementById('audioStatus').textContent = '';
+      
+      currentAudio = null;
+      isPaused = false;
+      updateButtonStates();
+    }
+
+    function updateButtonStates() {
+      const pauseBtn = document.getElementById('pauseBtn');
+      if (isPaused) {
+        pauseBtn.innerHTML = '<i class="fas fa-play"></i> Resume';
+      } else {
+        pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+      }
+    }
+
+    // Load English content by default
+    document.addEventListener('DOMContentLoaded', function() {
+      showStory('english');
+      
+      // Initialize voices for text-to-speech
+      speechSynthesis.onvoiceschanged = () => {
+        console.log('Voices loaded');
+      };
+    });
+  </script>
+</body>
+</html>

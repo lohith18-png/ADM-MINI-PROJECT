@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Web of the Queen Serpent</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    :root {
+      --primary: #d4af37;
+      --secondary: #8e2d2d;
+      --dark: #1a1a2e;
+      --light: #e6d6b3;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background: 
+        linear-gradient(rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.95)),
+        url("https://images.unsplash.com/photo-1635249279837-5ca2f5c93aec?ixlib=rb-4.0.3") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px;
+      background: rgba(0, 0, 0, 0.7);
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo {
+      font-size: 2.8rem;
+      color: var(--primary);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+      margin-bottom: 10px;
+      font-family: 'Georgia', serif;
+    }
+
+    .story-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    .chapter-content {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      max-height: 500px;
+      overflow-y: auto;
+      border-left: 4px solid var(--primary);
+    }
+
+    .chapter-content h2 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .chapter-content p {
+      margin-bottom: 1.5rem;
+      text-align: justify;
+      font-size: 1.1rem;
+    }
+
+    .languages {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 1rem;
+      border: 2px solid var(--primary);
+      cursor: pointer;
+      background: transparent;
+      color: var(--primary);
+      border-radius: 8px;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    .lang-btn:hover {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    .audio-controls {
+      display: flex;
+      gap: 1rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .voice-btn {
+      padding: 1rem 2rem;
+      background: var(--secondary);
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .voice-btn:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .voice-btn.pause {
+      background: #2d5c8e;
+    }
+
+    .voice-btn.stop {
+      background: #8e2d2d;
+    }
+
+    .audio-player {
+      width: 100%;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .audio-player.active {
+      display: block;
+    }
+
+    .audio-info {
+      text-align: center;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .audio-status {
+      text-align: center;
+      margin-top: 0.5rem;
+      color: var(--light);
+      font-style: italic;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 20px;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    .back-link:hover {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    /* Enhanced scrollbar for better readability */
+    .chapter-content::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .chapter-content::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+    }
+
+    .chapter-content::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .chapter-content::-webkit-scrollbar-thumb:hover {
+      background: #b8941f;
+    }
+
+    @media (max-width: 768px) {
+      .story-container {
+        margin: 1rem;
+        padding: 1.5rem;
+      }
+      
+      .chapter-content {
+        padding: 1.5rem;
+        max-height: 400px;
+      }
+      
+      .languages {
+        flex-direction: column;
+      }
+      
+      .lang-btn {
+        min-width: auto;
+      }
+      
+      .logo {
+        font-size: 2.2rem;
+      }
+      
+      .audio-controls {
+        flex-direction: column;
+      }
+      
+      .voice-btn {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 15px;
+      }
+      
+      .logo {
+        font-size: 1.8rem;
+      }
+      
+      .story-container {
+        padding: 1rem;
+      }
+      
+      .chapter-content {
+        padding: 1rem;
+        max-height: 350px;
+      }
+      
+      .voice-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">The Web of the Queen Serpent</div>
+    <div>Draupadi ↔ Nandini</div>
+  </header>
+
+  <div class="story-container">
+    <div class="chapter-content" id="storyText">
+      <!-- Content will be loaded here by JavaScript -->
+    </div>
+
+    <div class="languages">
+      <button class="lang-btn active" onclick="showStory('english')">English</button>
+      <button class="lang-btn" onclick="showStory('tamil')">தமிழ்</button>
+    </div>
+
+    <div class="audio-controls">
+      <button class="voice-btn" id="englishPlayBtn" onclick="playVoice('english')">
+        <i class="fas fa-volume-up"></i> Listen in English
+      </button>
+      <button class="voice-btn" id="tamilPlayBtn" onclick="playVoice('tamil')">
+        <i class="fas fa-volume-up"></i> தமிழில் கேளுங்கள்
+      </button>
+      <button class="voice-btn pause" id="pauseBtn" onclick="pauseVoice()" style="display: none;">
+        <i class="fas fa-pause"></i> Pause
+      </button>
+      <button class="voice-btn stop" id="stopBtn" onclick="stopVoice()" style="display: none;">
+        <i class="fas fa-stop"></i> Stop
+      </button>
+    </div>
+
+    <div class="audio-player" id="audioPlayer">
+      <div class="audio-info" id="audioInfo">Now Playing: English Version</div>
+      <audio id="audioElement" controls style="width: 100%;">
+        Your browser does not support the audio element.
+      </audio>
+      <div class="audio-status" id="audioStatus"></div>
+    </div>
+
+    <a href="index.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+  </div>
+
+  <script>
+    const stories = {
+      english: `
+        <h2>The Web of the Queen Serpent</h2>
+        <p>This chapter explores Nandini's intricate manipulation of the Chola court, transforming the political landscape into her personal Kurukhshetram where she wages psychological warfare against the dynasty that wronged her. The "web" represents both her strategic genius and the trap she's weaving around her enemies, including the one she once loved.</p>
+
+        <p>The chapter opens with Nandini's calculated movements through the power corridors of the Chola empire. Each scene reveals another strand in her web - a whispered suggestion to Pazhuvettarayar, a carefully planted rumor in the court, a strategic alliance with discontented chieftains. Her Kurukhshetram is unique: she fights not for territory or power, but for the complete psychological destruction of her enemies. Every conversation is a battle, every social gathering a strategic maneuver.</p>
+
+        <p>We see how Nandini masterfully exploits existing tensions within the Chola administration. The resentment of smaller chieftains against the central authority, the bureaucratic rivalries between different departments, the personal ambitions of court officials - all become threads in her web. She understands that the strongest empires often crumble from within, and her strategy is to accelerate this internal decay.</p>
+
+        <p>Her manipulation of Periya Pazhuvettarayar represents a particularly brilliant strand in her web. She recognizes his genuine concern for the empire's stability and twists it to serve her destructive purposes. Their marriage becomes a Kurukhshetram in itself - a battlefield where genuine affection wars with calculated manipulation. Pazhuvettarayar's tragedy is that he cannot see how his noble intentions are being used as weapons against everything he holds dear.</p>
+
+        <p>The chapter also explores Nandini's network of spies and informants, which stretches from the poorest villages to the highest circles of power. This intelligence web allows her to anticipate her enemies' moves and counter them effectively. Her agents are everywhere - the humble flower seller who reports court gossip, the boatman who monitors river traffic, the temple priest who influences public opinion.</p>
+
+        <p>Kundavai's efforts to counter Nandini's web create a fascinating Kurukhshetram of competing intelligences. The two women represent different approaches to power - Nandini's destructive brilliance versus Kundavai's constructive strategy. Their unseen war through proxies and information networks forms a crucial sub-battlefield in the larger conflict.</p>
+
+        <p>Nandini's web extends to emotional manipulation as well. Her intermittent kindness to Vanathi, her subtle provocations of other court ladies, her calculated public appearances - all are designed to keep her enemies emotionally off-balance. She understands that psychological warfare can be more effective than military confrontation.</p>
+
+        <p>The chapter reveals how Nandini uses religious and cultural institutions as strands in her web. Her patronage of certain temples, her support for specific artistic endeavors, her manipulation of astrological predictions - all serve to create an environment conducive to her plans. She turns the very culture of the Chola empire into a weapon against itself.</p>
+
+        <p>As the web tightens, we see various characters becoming entangled in ways they don't yet understand. Minor officials make decisions they believe are their own, unaware they're following scripts written by Nandini. Military commanders deploy troops based on information she has carefully manipulated. Even the common people's perceptions are shaped by rumors she has set in motion.</p>
+
+        <p>The chapter's climax comes with Nandini's preparation for the Kadambur gathering, where she plans to spring her ultimate trap. Every detail is meticulously planned - the seating arrangements designed to maximize tension, the entertainment chosen to provoke specific emotional responses, the timing calculated to catch her enemies at their most vulnerable.</p>
+
+        <p>Through Nandini's perspective, we gain insight into what drives such destructive genius. Her web-weaving isn't merely strategic but deeply personal - each strand represents a memory of humiliation, a moment of betrayal, a dream destroyed. Her Kurukhshetram is the battlefield where her wounded self fights for recognition and revenge.</p>
+
+        <p>The chapter ends with Nandini looking at her nearly complete web, satisfied that soon every major player in the Chola drama will be exactly where she wants them. But in a moment of unexpected vulnerability, we see the human cost of her campaign - the isolation, the constant calculation, the sacrifice of every genuine human connection to the altar of vengeance. Even as she prepares to destroy others, we understand that Nandini herself is the ultimate prisoner of her own web.</p>
+      `,
+      tamil: `
+        <h2>ராணி பாம்பின் வலை</h2>
+        <p>இந்த அத்தியாயம் நந்தினி சோழ அரங்கில் நடத்தும் நுணுக்கமான சதி மற்றும் மோசடியை ஆராய்கிறது. அரசியல் சூழலை அவள் தனது தனிப்பட்ட குருச்சேத்திரமாக மாற்றி, தன்னை தவறாக கையாள்ந்த ராஜவம்சத்தின் மீது உளவியல் போராட்டத்தை நடத்துகிறாள். அவளுடைய வலை, அவளது புத்திசாலித்தனத்தையும், எதிரிகளைச் சிக்கலுக்கு இழுக்கும் திட்டத்தையும் பிரதிபலிக்கிறது. இதில் ஒருபோதும் அவள் காதலித்தவர் கூட அடங்கியுள்ளார்.</p>
+
+        <p>அத்தியாயம் நந்தினியின் அரண்மனைப் பாதைகளில் நடக்கும் திட்டமிடப்பட்ட நகர்வுகளோடு தொடங்குகிறது. ஒவ்வொரு காட்சியும் அவளுடைய வலைக்கூடத்தின் புதிய இழையைக் காட்டுகிறது – பாழுவேட்டராயருக்கு குரல் கொடுத்த பரிந்துரை, அரங்கில் பரப்பிய ஒரு கூர்மையான செய்தி, மனசாட்சியற்ற தலைவர்களுடன் உருவாக்கிய கூட்டணி. அவளுடைய குருச்சேத்திரம் தனித்துவமானது; நிலம் அல்லது அதிகாரம் பெற அல்ல, எதிரிகளை முழுமையாக மன அழுத்தத்தில் வீழ்த்துவதே அவளுடைய நோக்கம். ஒவ்வொரு உரையாடலும் போராட்டமாகும், ஒவ்வொரு நிகழ்ச்சியும் திட்டமிடப்பட்ட நடையாடலாகும்.</p>
+
+        <p>நந்தினி சோழ அரசில் உள்ள முரண்பாடுகளை திறமையாகப் பயன்படுத்துகிறாள். சிறு தலைவர்களின் மத்திய அதிகாரத்திற்கு எதிர்ப்பு, பிரிவுகளுக்கிடையேயான அதிகாரப் போட்டிகள், அதிகாரிகளின் தனிப்பட்ட ஆசைகள் – இவை அனைத்தும் அவளுடைய வலைக்கூடத்தில் இணைக்கப்படுகின்றன. சக்திவாய்ந்த பேரரசுகள் பெரும்பாலும் உள்ளே இருந்து முறைகேடாகும் என்பதை அவள் உணர்கிறாள்; இதற்காக அவளுடைய யோசனை உள்நிலை அழிவை வேகப்படுத்துவதே.</p>
+
+        <p>பெரிய பாழுவேட்டராயரைச் சிக்கலுக்கு இழுக்கும் நந்தினியின் மோசடி, அவளுடைய வலையில் சிறந்த இழையாகும். அவன் அரசின் நிலைத்தன்மைக்கான உண்மையான கவலைக்கே மதிப்பளிக்கிறாள் மற்றும் அதை தனது அழிக்கும் நோக்கத்திற்கு மாற்றுகிறாள். அவர்களின் திருமணம் தன்னையே ஒரு குருச்சேத்திரமாக மாற்றுகிறது – உண்மையான அன்பும் திட்டமிடப்பட்ட மோசடியும் மோதும் போர்வெளி. பாழுவேட்டராயரின் துயரம், அவரது நேர்மையான நோக்கங்கள் எதிரிகளுக்கு எதிராக ஆயுதமாக பயன்படுத்தப்படுவதை அவர் காண முடியாததுதான்.</p>
+
+        <p>நந்தினி அமைத்துள்ள முகவர்கள் மற்றும் உளவாளர்களின் வலை, கிராமங்களிலிருந்து உயர்ந்த அதிகார வரையிலுள்ளவர்களையும் அடக்கியது. இதனால் எதிரிகளின் அடுத்த அடி பற்றி முன்னறிவு கொண்டு எதிர்கொள்ள முடிகிறது. முகவர்கள் எல்லாம் உள்ளனர் – அரங்குக்குள் செய்திகள் தெரிவிக்கும் மலர் விற்பனையாளர், நதியாற்றலை கண்காணிக்கும் படகுச்சாலி, பொது கருத்தை பாதிக்கும் கோயில் குரு.</p>
+
+        <p>குந்தவை நந்தினியின் வலைக்குடம்புக்கு எதிராக செயல்படும் முயற்சிகள், இரண்டு பெண்களின் நுண்ணறிவு மோதலாக மாறுகிறது. நந்தினியின் அழிக்கும் புத்திசாலித்தனம் மற்றும் குந்தவை அமைப்பான திட்டமிடல் – இந்த போராட்டம், பெரிய மோதலின் ஒரு முக்கிய துணை போர்வெளியாக அமைகிறது.</p>
+
+        <p>நந்தினியின் வலை உணர்ச்சி சிக்கல்களையும் கொண்டுள்ளது. வனதி மீது மாறி மாறி காட்டும் அன்பு, மற்ற அரங்க பெண்களை நுட்பமாக தூண்டும் செயல்கள், பொது நிகழ்ச்சிகளில் திட்டமிட்ட தோற்றங்கள் – எல்லாம் எதிரிகளை மன அழுத்தத்தில் வைத்திருப்பதற்காக. உளவியல் போராட்டம் கூடுதலாக சக்திவாய்ந்ததாக இருக்க முடியும் என்பதை அவள் நன்கு புரிந்திருக்கிறாள்.</p>
+
+        <p>அவள் சில கோயில்களை ஆதரித்து, கலை முயற்சிகளை முன்னேற்றம் செய்து, ஜோதிட கணிப்புகளை கட்டுப்படுத்துவதன் மூலம் சோழ பண்பாட்டையும் எதிரிகளுக்கு எதிரான ஆயுதமாக மாற்றுகிறாள்.</p>
+
+        <p>வலை இறுக்கமடையும் போது, பல கதாபாத்திரங்கள் தங்களை சிக்கலாகக் காண்பதாக தெரியாமல் அதில் சிக்கி விடுகின்றனர். சிறு அதிகாரிகள் தங்களுடைய சொந்த முடிவுகள் என நினைக்கிறார்கள், ஆனால் அவள் எழுதிய கதைப்படி செயல்படுகின்றனர். படைத்தலைவர்கள், அவளுடைய வழிகாட்டலின் அடிப்படையில் படைகளை இயக்குகின்றனர். பொதுமக்களின் பார்வைகளும், அவள் பரப்பிய வறண்ட செய்திகளால் பாதிக்கப்படுகிறது.</p>
+
+        <p>அத்தியாயத்தின் உச்சக்கட்டம், நந்தினி கடம்பூர் சந்திப்பிற்கான இறுதி சிக்கலை திட்டமிடுகிறாள் என்பதில் வருகிறது. அமர்வு இடங்கள், நிகழ்ச்சிகள் மற்றும் நேரம் அனைத்தும் எதிரிகளை மிகவும் பலவீனமான நிலையில் அடையச் செய்ய கணக்கிடப்பட்டுள்ளன.</p>
+
+        <p>நந்தினியின் பார்வையில், அவள் அழிக்கும் புத்திசாலித்தனத்தின் மூலம் இயக்கப்படுவது வெறும் திட்டமிடல் அல்ல; மிகவும் தனிப்பட்டது – ஒவ்வொரு இழையும் அவளது காயமடைந்த மனதில் ஏற்பட்ட humiliation, துரோகம், முறிவு ஆகிய நினைவுகளை பிரதிபலிக்கிறது. அவளுடைய குருச்சேத்திரம், அவளது காயமடைந்த சுயம் அங்கீகாரம் மற்றும் பழிவாங்கலுக்காக போராடும் போர்வெளியாகும்.</p>
+
+        <p>அத்தியாயம், நந்தினி தனது வலை تقریباً முழுமையாக அமைந்ததைப் பார்த்து திருப்தியடைகிறது. சோழ நாடகத்தில் ஒவ்வொரு முக்கிய கதாபாத்திரமும் அவள் விரும்பும் இடத்தில் இருப்பார்கள் என உறுதியாக நினைக்கிறாள். ஆனால் ஒருகாலத்தில், எதிர்பாராத தனிமையில், அவளின் போராட்டத்தின் மனித செலவு வெளிப்படுகிறது – தனிமை, தொடர்ச்சியான கணக்கீடு, பழிவாங்கலுக்காக அனைத்து உண்மையான மனித உறவுகளையும் தியாகம் செய்தல். மற்றவர்களை அழிக்கத் தயாராக இருந்தாலும், நந்தினி தானே தனது வலைவிலிருந்து இறுதி கைதி என்பதை நாமோ அறிகிறோம்.</p>
+      `
+    };
+
+    // Audio elements
+    let currentAudio = null;
+    let isPaused = false;
+    let currentLanguage = 'english';
+
+    function showStory(lang) {
+      document.getElementById('storyText').innerHTML = stories[lang];
+      currentLanguage = lang;
+      
+      // Update active button
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      
+      // Stop any playing audio
+      stopVoice();
+    }
+
+    function playVoice(lang) {
+      // Stop any currently playing audio
+      stopVoice();
+      
+      currentLanguage = lang;
+      
+      if (lang === 'english') {
+        // Use text-to-speech for English
+        const storyText = document.getElementById('storyText').textContent;
+        const msg = new SpeechSynthesisUtterance(storyText);
+        msg.lang = 'en-US';
+        msg.rate = 0.8;
+        msg.pitch = 1;
+        
+        // Show audio controls
+        document.getElementById('audioPlayer').classList.remove('active');
+        document.getElementById('pauseBtn').style.display = 'inline-flex';
+        document.getElementById('stopBtn').style.display = 'inline-flex';
+        
+        // Update audio info
+        document.getElementById('audioInfo').textContent = 'Now Playing: English Version (Text-to-Speech)';
+        document.getElementById('audioStatus').textContent = 'Using browser text-to-speech';
+        
+        // Store reference to current speech
+        currentAudio = msg;
+        
+        // Speak the text
+        speechSynthesis.speak(msg);
+      } else if (lang === 'tamil') {
+        // Try multiple audio file locations for Tamil
+        const audioPlayer = document.getElementById('audioElement');
+        
+        // Try different possible file locations
+        const audioFiles = [
+          'tamil_chapter3.mp3',
+          'audio/tamil_chapter3.mp3',
+          'assets/tamil_chapter3.mp3',
+          'sounds/tamil_chapter3.mp3'
+        ];
+        
+        let audioFound = false;
+        
+        // Test each file location
+        for (let file of audioFiles) {
+          const testAudio = new Audio();
+          testAudio.src = file;
+          testAudio.addEventListener('canplaythrough', function() {
+            audioPlayer.src = file;
+            audioFound = true;
+            startTamilAudio(audioPlayer);
+          });
+          testAudio.addEventListener('error', function() {
+            // Try next file
+          });
+        }
+        
+        if (!audioFound) {
+          // If no audio file found, use text-to-speech as fallback
+          document.getElementById('audioStatus').textContent = 'Audio file not found. Using text-to-speech instead.';
+          const storyText = document.getElementById('storyText').textContent;
+          const msg = new SpeechSynthesisUtterance(storyText);
+          msg.lang = 'ta-IN';
+          msg.rate = 0.8;
+          msg.pitch = 1;
+          
+          // Select Tamil voice if available
+          const voices = speechSynthesis.getVoices();
+          const tamilVoice = voices.find(v => v.lang === 'ta-IN' || v.lang.includes('Tamil'));
+          if (tamilVoice) {
+            msg.voice = tamilVoice;
+          }
+          
+          currentAudio = msg;
+          speechSynthesis.speak(msg);
+        }
+      }
+      
+      isPaused = false;
+      updateButtonStates();
+    }
+
+    function startTamilAudio(audioPlayer) {
+      // Show audio player
+      document.getElementById('audioPlayer').classList.add('active');
+      document.getElementById('pauseBtn').style.display = 'inline-flex';
+      document.getElementById('stopBtn').style.display = 'inline-flex';
+      
+      // Update audio info
+      document.getElementById('audioInfo').textContent = 'Now Playing: Tamil Version (Audio File)';
+      document.getElementById('audioStatus').textContent = 'Playing from audio file';
+      
+      // Store reference to current audio
+      currentAudio = audioPlayer;
+      
+      // Play the audio
+      audioPlayer.play().catch(error => {
+        document.getElementById('audioStatus').textContent = 'Click play button in audio player to start playback';
+      });
+    }
+
+    function pauseVoice() {
+      if (currentLanguage === 'english') {
+        if (isPaused) {
+          speechSynthesis.resume();
+          isPaused = false;
+        } else {
+          speechSynthesis.pause();
+          isPaused = true;
+        }
+      } else if (currentLanguage === 'tamil') {
+        if (currentAudio instanceof HTMLAudioElement) {
+          if (currentAudio.paused) {
+            currentAudio.play();
+            isPaused = false;
+          } else {
+            currentAudio.pause();
+            isPaused = true;
+          }
+        } else {
+          // Text-to-speech fallback
+          if (isPaused) {
+            speechSynthesis.resume();
+            isPaused = false;
+          } else {
+            speechSynthesis.pause();
+            isPaused = true;
+          }
+        }
+      }
+      
+      updateButtonStates();
+    }
+
+    function stopVoice() {
+      if (currentLanguage === 'english' || (currentLanguage === 'tamil' && !(currentAudio instanceof HTMLAudioElement))) {
+        speechSynthesis.cancel();
+      } else if (currentLanguage === 'tamil' && currentAudio instanceof HTMLAudioElement) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+      
+      // Hide controls
+      document.getElementById('pauseBtn').style.display = 'none';
+      document.getElementById('stopBtn').style.display = 'none';
+      document.getElementById('audioPlayer').classList.remove('active');
+      document.getElementById('audioStatus').textContent = '';
+      
+      currentAudio = null;
+      isPaused = false;
+      updateButtonStates();
+    }
+
+    function updateButtonStates() {
+      const pauseBtn = document.getElementById('pauseBtn');
+      if (isPaused) {
+        pauseBtn.innerHTML = '<i class="fas fa-play"></i> Resume';
+      } else {
+        pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+      }
+    }
+
+    // Load English content by default
+    document.addEventListener('DOMContentLoaded', function() {
+      showStory('english');
+      
+      // Initialize voices for text-to-speech
+      speechSynthesis.onvoiceschanged = () => {
+        console.log('Voices loaded');
+      };
+    });
+  </script>
+</body>
+</html>

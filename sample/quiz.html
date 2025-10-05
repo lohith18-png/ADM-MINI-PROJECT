@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz - Ponniyan Kurusathram</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    :root {
+      --primary: #d4af37;
+      --secondary: #8e2d2d;
+      --dark: #1a1a2e;
+      --light: #e6d6b3;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background: 
+        linear-gradient(rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.95)),
+        url("https://images.unsplash.com/photo-1635249279837-5ca2f5c93aec?ixlib=rb-4.0.3") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px;
+      background: rgba(0, 0, 0, 0.7);
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo {
+      font-size: 2.8rem;
+      color: var(--primary);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+      margin-bottom: 10px;
+      font-family: 'Georgia', serif;
+    }
+
+    nav {
+      background: rgba(0, 0, 0, 0.8);
+      padding: 15px 0;
+      margin-top: 15px;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .section-title {
+      color: var(--primary);
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    /* Reading Links Styles */
+    .reading-links {
+      margin: 0 auto 40px;
+      padding: 25px;
+      background: linear-gradient(145deg, #2d2d4e, #232340);
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      border-left: 5px solid var(--primary);
+      max-width: 800px;
+    }
+
+    .reading-links h3 {
+      color: var(--primary);
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 1.5rem;
+    }
+
+    .reading-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .reading-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s;
+      flex: 1;
+      min-width: 200px;
+      justify-content: center;
+    }
+
+    .reading-btn:hover {
+      background: var(--primary);
+      color: var(--dark);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    /* Quiz Styles */
+    .quiz-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .quiz-card {
+      background: linear-gradient(145deg, #2d2d4e, #232340);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      border-left: 5px solid var(--primary);
+      margin-bottom: 30px;
+    }
+
+    .quiz-question {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      color: var(--light);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .quiz-option {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .quiz-option:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--primary);
+    }
+
+    .quiz-option.selected {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--primary);
+    }
+
+    .quiz-submit {
+      display: block;
+      margin: 30px auto 0;
+      padding: 12px 30px;
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .quiz-submit:hover {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    .quiz-results {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      margin-top: 30px;
+    }
+
+    .quiz-score {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+
+    .quiz-feedback {
+      color: #e0e0e0;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 40px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+      padding: 12px 24px;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    .back-link:hover {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 15px;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .quiz-card {
+        padding: 20px;
+      }
+      
+      .reading-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .reading-btn {
+        width: 100%;
+        min-width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Ponniyin Kurusathram</div>
+    <div>Epic Quiz</div>
+    
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="characters.html">Characters</a></li>
+        <li><a href="timeline.html">Timeline</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1 class="section-title">Epic Knowledge Quiz - 50 Questions</h1>
+    
+    <!-- Reading Links at the Top -->
+    <div class="reading-links">
+      <h3>Read the Original Epics</h3>
+      <div class="reading-buttons">
+        <a href="https://www.scribd.com/document/649027118/Ponniyin-Selvan-Part-5-The-Zenith-of-Sacrifice-Kalki-Krishnamurthy" class="reading-btn" target="_blank">
+          <i class="fas fa-book"></i> Read Ponniyin Selvan
+        </a>
+        <a href="https://archive.org/details/TheCompleteMahabharat" class="reading-btn" target="_blank">
+          <i class="fas fa-scroll"></i> Read Mahabharata
+        </a>
+      </div>
+    </div>
+    
+    <div class="quiz-container">
+      <!-- Question 1 -->
+      <div class="quiz-card">
+        <div class="quiz-question">1. Who is known as "Ponniyin Selvan" (Son of Ponni) in the novel?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" data-correct="true">Arulmozhi Varman (Rajaraja Chola I)</div>
+          <div class="quiz-option">Aditha Karikalan</div>
+          <div class="quiz-option">Vallavarayan Vandiyadevan</div>
+          <div class="quiz-option">Madurantaka</div>
+        </div>
+      </div>
+      
+      <!-- Question 2 -->
+      <div class="quiz-card">
+        <div class="quiz-question">2. Which Mahabharata character best parallels Nandini from Ponniyin Selvan?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Draupadi</div>
+          <div class="quiz-option" data-correct="true">Both Draupadi and Amba</div>
+          <div class="quiz-option">Kunti</div>
+          <div class="quiz-option">Gandhari</div>
+        </div>
+      </div>
+      
+      <!-- Question 3 -->
+      <div class="quiz-card">
+        <div class="quiz-question">3. What was the primary reason for the succession crisis in Ponniyin Selvan?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Rajaraja Chola's unexpected death</div>
+          <div class="quiz-option">External invasion threatening the empire</div>
+          <div class="quiz-option" data-correct="true">Sundara Chola's illness and conflicting claims to the throne</div>
+          <div class="quiz-option">A religious dispute among court priests</div>
+        </div>
+      </div>
+      
+      <!-- Question 4 -->
+      <div class="quiz-card">
+        <div class="quiz-question">4. Which character from Mahabharata shares similarities with Periya Pazhuvettarayar?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Duryodhana</div>
+          <div class="quiz-option">Karna</div>
+          <div class="quiz-option" data-correct="true">Bhishma</div>
+          <div class="quiz-option">Dronacharya</div>
+        </div>
+      </div>
+      
+      <!-- Question 5 -->
+      <div class="quiz-card">
+        <div class="quiz-question">5. What is the central theme connecting both Ponniyin Selvan and Mahabharata?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">The importance of military strategy</div>
+          <div class="quiz-option">Divine intervention in human affairs</div>
+          <div class="quiz-option" data-correct="true">Dharma and the complexities of righteous rule</div>
+          <div class="quiz-option">The role of women in political affairs</div>
+        </div>
+      </div>
+      
+      <!-- Question 6 -->
+      <div class="quiz-card">
+        <div class="quiz-question">6. Who serves as Krishna's parallel in Ponniyin Selvan as a strategic advisor?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Kundavai Piratti</div>
+          <div class="quiz-option" data-correct="true">Azhwarkadiyan Nambi</div>
+          <div class="quiz-option">Periya Pazhuvettarayar</div>
+          <div class="quiz-option">Vanathi</div>
+        </div>
+      </div>
+      
+      <!-- Question 7 -->
+      <div class="quiz-card">
+        <div class="quiz-question">7. In Mahabharata, who was known for his unwavering loyalty to Duryodhana despite knowing his faults?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Bhishma</div>
+          <div class="quiz-option">Dronacharya</div>
+          <div class="quiz-option" data-correct="true">Karna</div>
+          <div class="quiz-option">Shakuni</div>
+        </div>
+      </div>
+      
+      <!-- Question 8 -->
+      <div class="quiz-card">
+        <div class="quiz-question">8. Which character in Ponniyin Selvan is known for his bravery and serves as a messenger between key characters?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Azhwarkadiyan Nambi</div>
+          <div class="quiz-option" data-correct="true">Vallavarayan Vandiyadevan</div>
+          <div class="quiz-option">Parthibendra Pallava</div>
+          <div class="quiz-option">Sendhan Amudhan</div>
+        </div>
+      </div>
+      
+      <!-- Question 9 -->
+      <div class="quiz-card">
+        <div class="quiz-question">9. What was the name of the game of dice that led to the Pandavas' exile in Mahabharata?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Chaturanga</div>
+          <div class="quiz-option">Pachisi</div>
+          <div class="quiz-option" data-correct="true">Dyuta</div>
+          <div class="quiz-option">Shatranj</div>
+        </div>
+      </div>
+      
+      <!-- Question 10 -->
+      <div class="quiz-card">
+        <div class="quiz-question">10. Who was the mother of Arulmozhi Varman and Aditha Karikalan in Ponniyin Selvan?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Nandini</div>
+          <div class="quiz-option">Vanathi</div>
+          <div class="quiz-option" data-correct="true">Thiruvudai Nayagi</div>
+          <div class="quiz-option">Kundavai</div>
+        </div>
+      </div>
+      
+      <!-- Question 11 -->
+      <div class="quiz-card">
+        <div class="quiz-question">11. Which Mahabharata character parallels Kundavai Piratti in her role as a political strategist?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Draupadi</div>
+          <div class="quiz-option">Gandhari</div>
+          <div class="quiz-option" data-correct="true">Kunti</div>
+          <div class="quiz-option">Subhadra</div>
+        </div>
+      </div>
+      
+      <!-- Question 12 -->
+      <div class="quiz-card">
+        <div class="quiz-question">12. What was the name of the Chola capital during the events of Ponniyin Selvan?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Gangaikonda Cholapuram</div>
+          <div class="quiz-option">Madurai</div>
+          <div class="quiz-option" data-correct="true">Thanjavur</div>
+          <div class="quiz-option">Kanchipuram</div>
+        </div>
+      </div>
+      
+      <!-- Question 13 -->
+      <div class="quiz-card">
+        <div class="quiz-question">13. In Mahabharata, who was the teacher of both Pandavas and Kauravas?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Bhishma</div>
+          <div class="quiz-option" data-correct="true">Dronacharya</div>
+          <div class="quiz-option">Kripacharya</div>
+          <div class="quiz-option">Parashurama</div>
+        </div>
+      </div>
+      
+      <!-- Question 14 -->
+      <div class="quiz-card">
+        <div class="quiz-question">14. Which character in Ponniyin Selvan is known for his expertise in medicine and healing?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Azhwarkadiyan Nambi</div>
+          <div class="quiz-option" data-correct="true">Sendhan Amudhan</div>
+          <div class="quiz-option">Vallavarayan Vandiyadevan</div>
+          <div class="quiz-option">Periya Pazhuvettarayar</div>
+        </div>
+      </div>
+      
+      <!-- Question 15 -->
+      <div class="quiz-card">
+        <div class="quiz-question">15. What was the name of the forest where the Pandavas spent most of their exile?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Dandaka</div>
+          <div class="quiz-option">Naimisha</div>
+          <div class="quiz-option" data-correct="true">Kamyaka</div>
+          <div class="quiz-option">Badari</div>
+        </div>
+      </div>
+      
+      <!-- Question 16 -->
+      <div class="quiz-card">
+        <div class="quiz-question">16. Who was the Pandyan prince whose death triggers Nandini's transformation in Ponniyin Selvan?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Veerapandyan</div>
+          <div class="quiz-option" data-correct="true">Amarabhujangan</div>
+          <div class="quiz-option">Ravidasan</div>
+          <div class="quiz-option">Soman Sambavan</div>
+        </div>
+      </div>
+      
+      <!-- Question 17 -->
+      <div class="quiz-card">
+        <div class="quiz-question">17. Which Mahabharata character is known for his devotion to Krishna and his role as Arjuna's charioteer?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Balarama</div>
+          <div class="quiz-option">Uddhava</div>
+          <div class="quiz-option" data-correct="true">Daruka</div>
+          <div class="quiz-option">Satya</div>
+        </div>
+      </div>
+      
+      <!-- Question 18 -->
+      <div class="quiz-card">
+        <div class="quiz-question">18. What is the name of the island where Arulmozhi Varman is shipwrecked in Ponniyin Selvan?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Sri Lanka</div>
+          <div class="quiz-option">Kaveri Delta</div>
+          <div class="quiz-option" data-correct="true">Kodikarai</div>
+          <div class="quiz-option">Nagapattinam</div>
+        </div>
+      </div>
+      
+      <!-- Question 19 -->
+      <div class="quiz-card">
+        <div class="quiz-question">19. In Mahabharata, who was the only Kaurava who opposed the disrobing of Draupadi?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Duryodhana</div>
+          <div class="quiz-option">Dushasana</div>
+          <div class="quiz-option" data-correct="true">Vikarna</div>
+          <div class="quiz-option">Yuyutsu</div>
+        </div>
+      </div>
+      
+      <!-- Question 20 -->
+      <div class="quiz-card">
+        <div class="quiz-question">20. What architectural marvel did Rajaraja Chola I build that remains a UNESCO World Heritage site?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Meenakshi Temple</div>
+          <div class="quiz-option">Ramanathaswamy Temple</div>
+          <div class="quiz-option" data-correct="true">Brihadeeswarar Temple</div>
+          <div class="quiz-option">Chidambaram Temple</div>
+        </div>
+      </div>
+      
+      <!-- Question 21 -->
+      <div class="quiz-card">
+        <div class="quiz-question">21. In Mahabharata, who was the father of the Pandavas?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Dhritarashtra</div>
+          <div class="quiz-option" data-correct="true">Pandu</div>
+          <div class="quiz-option">Vichitravirya</div>
+          <div class="quiz-option">Shantanu</div>
+        </div>
+      </div>
+      
+      <!-- Question 22 -->
+      <div class="quiz-card">
+        <div class="quiz-question">22. Who was the commander of the Chola army during the events of Ponniyin Selvan?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Periya Pazhuvettarayar</div>
+          <div class="quiz-option" data-correct="true">Parthibendra Pallava</div>
+          <div class="quiz-option">Vallavarayan Vandiyadevan</div>
+          <div class="quiz-option">Aditha Karikalan</div>
+        </div>
+      </div>
+      
+      <!-- Question 23 -->
+      <div class="quiz-card">
+        <div class="quiz-question">23. In Mahabharata, who was the author of the epic itself?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Vyasa</div>
+          <div class="quiz-option" data-correct="true">Ved Vyasa</div>
+          <div class="quiz-option">Valmiki</div>
+          <div class="quiz-option">Vishvamitra</div>
+        </div>
+      </div>
+      
+      <!-- Question 24 -->
+      <div class="quiz-card">
+        <div class="quiz-question">24. What is the name of the river that gives Arulmozhi Varman his title "Ponniyin Selvan"?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Ganga</div>
+          <div class="quiz-option">Yamuna</div>
+          <div class="quiz-option" data-correct="true">Kaveri</div>
+          <div class="quiz-option">Godavari</div>
+        </div>
+      </div>
+      
+      <!-- Question 25 -->
+      <div class="quiz-card">
+        <div class="quiz-question">25. In Mahabharata, who was the divine architect who built Indraprastha for the Pandavas?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Vishwakarma</div>
+          <div class="quiz-option" data-correct="true">Maya</div>
+          <div class="quiz-option">Tvashtr</div>
+          <div class="quiz-option">Shilpi</div>
+        </div>
+      </div>
+      
+      <!-- Question 26 -->
+      <div class="quiz-card">
+        <div class="quiz-question">26. Who was the elder sister of Arulmozhi Varman and Aditha Karikalan in Ponniyin Selvan?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Nandini</div>
+          <div class="quiz-option">Vanathi</div>
+          <div class="quiz-option" data-correct="true">Kundavai</div>
+          <div class="quiz-option">Sembiyan Madevi</div>
+        </div>
+      </div>
+      
+      <!-- Question 27 -->
+      <div class="quiz-card">
+        <div class="quiz-question">27. In Mahabharata, who was the wife of all five Pandava brothers?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" data-correct="true">Draupadi</div>
+          <div class="quiz-option">Subhadra</div>
+          <div class="quiz-option">Ulupi</div>
+          <div class="quiz-option">Chitrangada</div>
+        </div>
+      </div>
+      
+      <!-- Question 28 -->
+      <div class="quiz-card">
+        <div class="quiz-question">28. What was the name of the secret society that plotted against the Chola dynasty in Ponniyin Selvan?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">The Pandyan Brotherhood</div>
+          <div class="quiz-option" data-correct="true">The Pazhuvettarayar Conspiracy</div>
+          <div class="quiz-option">The Chola Resistance</div>
+          <div class="quiz-option">The Royal Rebels</div>
+        </div>
+      </div>
+      
+      <!-- Question 29 -->
+      <div class="quiz-card">
+        <div class="quiz-question">29. In Mahabharata, who was the divine weapon that Arjuna obtained from Lord Shiva?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Sudarshana Chakra</div>
+          <div class="quiz-option">Brahmastra</div>
+          <div class="quiz-option" data-correct="true">Pashupatastra</div>
+          <div class="quiz-option">Narayanastra</div>
+        </div>
+      </div>
+      
+      <!-- Question 30 -->
+      <div class="quiz-card">
+        <div class="quiz-question">30. Who was the Chola prince who initially refused the throne in Ponniyin Selvan?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Aditha Karikalan</div>
+          <div class="quiz-option">Madurantaka</div>
+          <div class="quiz-option" data-correct="true">Arulmozhi Varman</div>
+          <div class="quiz-option">Kandanmaran</div>
+        </div>
+      </div>
+      
+      <!-- Question 31 -->
+      <div class="quiz-card">
+        <div class="quiz-question">31. In Mahabharata, who was the mother of Karna?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Gandhari</div>
+          <div class="quiz-option">Madri</div>
+          <div class="quiz-option" data-correct="true">Kunti</div>
+          <div class="quiz-option">Subhadra</div>
+        </div>
+      </div>
+      
+      <!-- Question 32 -->
+      <div class="quiz-card">
+        <div class="quiz-question">32. What was the name of the boatman who saved Arulmozhi Varman from drowning?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Sendhan Amudhan</div>
+          <div class="quiz-option">Vallavarayan Vandiyadevan</div>
+          <div class="quiz-option" data-correct="true">Kalamuhan</div>
+          <div class="quiz-option">Poonkuzhali</div>
+        </div>
+      </div>
+      
+      <!-- Question 33 -->
+      <div class="quiz-card">
+        <div class="quiz-question">33. In Mahabharata, who was the celestial architect who built the Lakshagriha?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Vishwakarma</div>
+          <div class="quiz-option" data-correct="true">Purochana</div>
+          <div class="quiz-option">Maya</div>
+          <div class="quiz-option">Tvashtr</div>
+        </div>
+      </div>
+      
+      <!-- Question 34 -->
+      <div class="quiz-card">
+        <div class="quiz-question">34. Who was the Chola queen mother in Ponniyin Selvan?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Nandini</div>
+          <div class="quiz-option">Vanathi</div>
+          <div class="quiz-option" data-correct="true">Sembiyan Madevi</div>
+          <div class="quiz-option">Kundavai</div>
+        </div>
+      </div>
+      
+      <!-- Question 35 -->
+      <div class="quiz-card">
+        <div class="quiz-question">35. In Mahabharata, who was the divine sage who cursed Pandu?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Vashishta</div>
+          <div class="quiz-option">Vishvamitra</div>
+          <div class="quiz-option" data-correct="true">Kindama</div>
+          <div class="quiz-option">Durvasa</div>
+        </div>
+      </div>
+      
+      <!-- Question 36 -->
+      <div class="quiz-card">
+        <div class="quiz-question">36. What was the name of the Chola prince who was initially considered for the throne but was deemed unfit?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Arulmozhi Varman</div>
+          <div class="quiz-option">Aditha Karikalan</div>
+          <div class="quiz-option" data-correct="true">Madurantaka</div>
+          <div class="quiz-option">Kandanmaran</div>
+        </div>
+      </div>
+      
+      <!-- Question 37 -->
+      <div class="quiz-card">
+        <div class="quiz-question">37. In Mahabharata, who was the wife of Abhimanyu?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Draupadi</div>
+          <div class="quiz-option">Subhadra</div>
+          <div class="quiz-option" data-correct="true">Uttara</div>
+          <div class="quiz-option">Ulupi</div>
+        </div>
+      </div>
+      
+      <!-- Question 38 -->
+      <div class="quiz-card">
+        <div class="quiz-question">38. Who was the Pandyan spy who infiltrated the Chola court in Ponniyin Selvan?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Ravidasan</div>
+          <div class="quiz-option">Soman Sambavan</div>
+          <div class="quiz-option" data-correct="true">Idumbankari</div>
+          <div class="quiz-option">Sendhan Amudhan</div>
+        </div>
+      </div>
+      
+      <!-- Question 39 -->
+      <div class="quiz-card">
+        <div class="quiz-question">39. In Mahabharata, who was the divine weapon master who taught the Pandavas and Kauravas?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Bhishma</div>
+          <div class="quiz-option">Kripacharya</div>
+          <div class="quiz-option" data-correct="true">Dronacharya</div>
+          <div class="quiz-option">Parashurama</div>
+        </div>
+      </div>
+      
+      <!-- Question 40 -->
+      <div class="quiz-card">
+        <div class="quiz-question">40. What was the name of the Chola princess who fell in love with Vandiyadevan?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Nandini</div>
+          <div class="quiz-option" data-correct="true">Kundavai</div>
+          <div class="quiz-option">Vanathi</div>
+          <div class="quiz-option">Sembiyan Madevi</div>
+        </div>
+      </div>
+      
+      <!-- Question 41 -->
+      <div class="quiz-card">
+        <div class="quiz-question">41. In Mahabharata, who was the divine charioteer of Arjuna during the Kurukshetra war?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Balarama</div>
+          <div class="quiz-option" data-correct="true">Krishna</div>
+          <div class="quiz-option">Daruka</div>
+          <div class="quiz-option">Satya</div>
+        </div>
+      </div>
+      
+      <!-- Question 42 -->
+      <div class="quiz-card">
+        <div class="quiz-question">42. Who was the Chola prince who was murdered in the Kadambur palace?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" data-correct="true">Aditha Karikalan</div>
+          <div class="quiz-option">Arulmozhi Varman</div>
+          <div class="quiz-option">Madurantaka</div>
+          <div class="quiz-option">Kandanmaran</div>
+        </div>
+      </div>
+      
+      <!-- Question 43 -->
+      <div class="quiz-card">
+        <div class="quiz-question">43. In Mahabharata, who was the divine sage who cursed the Kauravas to be born as demons?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Vashishta</div>
+          <div class="quiz-option">Vishvamitra</div>
+          <div class="quiz-option" data-correct="true">Ved Vyasa</div>
+          <div class="quiz-option">Durvasa</div>
+        </div>
+      </div>
+      
+      <!-- Question 44 -->
+      <div class="quiz-card">
+        <div class="quiz-question">44. What was the name of the Chola prince who was the son of Sundara Chola and the brother of Arulmozhi Varman?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" data-correct="true">Aditha Karikalan</div>
+          <div class="quiz-option">Madurantaka</div>
+          <div class="quiz-option">Kandanmaran</div>
+          <div class="quiz-option">Parthibendra Pallava</div>
+        </div>
+      </div>
+      
+      <!-- Question 45 -->
+      <div class="quiz-card">
+        <div class="quiz-question">45. In Mahabharata, who was the divine weapon that Bhishma used against the Pandavas?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Pashupatastra</div>
+          <div class="quiz-option">Brahmastra</div>
+          <div class="quiz-option" data-correct="true">Nagastra</div>
+          <div class="quiz-option">Narayanastra</div>
+        </div>
+      </div>
+      
+      <!-- Question 46 -->
+      <div class="quiz-card">
+        <div class="quiz-question">46. Who was the Chola prince who was the son of Gandaraditya and the cousin of Arulmozhi Varman?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Aditha Karikalan</div>
+          <div class="quiz-option" data-correct="true">Madurantaka</div>
+          <div class="quiz-option">Kandanmaran</div>
+          <div class="quiz-option">Parthibendra Pallava</div>
+        </div>
+      </div>
+      
+      <!-- Question 47 -->
+      <div class="quiz-card">
+        <div class="quiz-question">47. In Mahabharata, who was the divine sage who blessed Kunti with a mantra to invoke gods?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Vashishta</div>
+          <div class="quiz-option">Vishvamitra</div>
+          <div class="quiz-option" data-correct="true">Durvasa</div>
+          <div class="quiz-option">Parashurama</div>
+        </div>
+      </div>
+      
+      <!-- Question 48 -->
+      <div class="quiz-card">
+        <div class="quiz-question">48. What was the name of the Chola prince who was the son of Arinjaya and the father of Arulmozhi Varman?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Aditha Karikalan</div>
+          <div class="quiz-option">Madurantaka</div>
+          <div class="quiz-option" data-correct="true">Sundara Chola</div>
+          <div class="quiz-option">Kandanmaran</div>
+        </div>
+      </div>
+      
+      <!-- Question 49 -->
+      <div class="quiz-card">
+        <div class="quiz-question">49. In Mahabharata, who was the divine weapon that Arjuna used to kill Karna?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Pashupatastra</div>
+          <div class="quiz-option" data-correct="true">Anjalika</div>
+          <div class="quiz-option">Brahmastra</div>
+          <div class="quiz-option">Narayanastra</div>
+        </div>
+      </div>
+      
+      <!-- Question 50 -->
+      <div class="quiz-card">
+        <div class="quiz-question">50. Who was the Chola prince who was the son of Sundara Chola and the younger brother of Arulmozhi Varman?</div>
+        <div class="quiz-options">
+          <div class="quiz-option">Aditha Karikalan</div>
+          <div class="quiz-option">Madurantaka</div>
+          <div class="quiz-option" data-correct="true">Kundavai</div>
+          <div class="quiz-option">Kandanmaran</div>
+        </div>
+      </div>
+      
+      <button class="quiz-submit" id="submit-quiz">Submit Answers</button>
+      
+      <div class="quiz-results" id="quiz-results">
+        <div class="quiz-score">Your Score: <span id="score">0</span>/50</div>
+        <div class="quiz-feedback" id="quiz-feedback">
+          Based on your score, you're on your way to becoming an epic scholar! Keep exploring these magnificent stories.
+        </div>
+      </div>
+    </div>
+
+    <a href="index.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+  </div>
+
+  <script>
+    // Quiz functionality
+    document.querySelectorAll('.quiz-option').forEach(option => {
+      option.addEventListener('click', function() {
+        // Remove selected class from siblings
+        this.parentNode.querySelectorAll('.quiz-option').forEach(sibling => {
+          sibling.classList.remove('selected');
+        });
+        
+        // Add selected class to clicked option
+        this.classList.add('selected');
+      });
+    });
+    
+    document.getElementById('submit-quiz').addEventListener('click', function() {
+      let score = 0;
+      const totalQuestions = 50;
+      
+      // Check each question
+      document.querySelectorAll('.quiz-options').forEach(question => {
+        const selectedOption = question.querySelector('.quiz-option.selected');
+        if (selectedOption && selectedOption.getAttribute('data-correct') === 'true') {
+          score++;
+        }
+      });
+      
+      // Display results
+      document.getElementById('score').textContent = score;
+      const feedback = document.getElementById('quiz-feedback');
+      
+      if (score >= 45) {
+        feedback.textContent = "Outstanding! You're a true epic scholar with exceptional knowledge of both Ponniyin Selvan and Mahabharata!";
+      } else if (score >= 40) {
+        feedback.textContent = "Excellent! You have deep understanding of these epics and their fascinating parallels.";
+      } else if (score >= 35) {
+        feedback.textContent = "Very Good! You have solid knowledge of these great epics and their connections.";
+      } else if (score >= 25) {
+        feedback.textContent = "Good effort! You're building your knowledge of these magnificent stories.";
+      } else {
+        feedback.textContent = "A good start! These epics are rich and complex. Continue exploring to discover more fascinating details.";
+      }
+      
+      document.getElementById('quiz-results').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

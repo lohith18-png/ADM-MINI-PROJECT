@@ -1,0 +1,112 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)),
+    url("https://images.unsplash.com/photo-1600335895229-6e75511892c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80") center/cover no-repeat;
+  min-height: 100vh;
+}
+
+header {
+  padding: 1rem;
+  background: rgba(0,0,0,0.6);
+  text-align: center;
+  font-size: 2rem;
+  color: #d4af37;
+  font-weight: bold;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.card {
+  background: rgba(0,0,0,0.6);
+  padding: 1.5rem;
+  border-radius: 10px;
+  text-align: center;
+  transition: transform 0.2s;
+}
+.card:hover {
+  transform: scale(1.05);
+}
+.card h2 {
+  color: #d4af37;
+}
+.btn {
+  display: inline-block;
+  margin-top: 1rem;
+  background: #d4af37;
+  color: black;
+  padding: 0.7rem 1.2rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.btn:hover {
+  background: #f5d76e;
+}
+.story-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem;
+  background: rgba(0,0,0,0.6);
+  border-radius: 10px;
+}
+.ai-video {
+  width: 100%;
+  height: 400px;
+  background: linear-gradient(45deg, #2d2d4e, #4e8549);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+}
+.play-button {
+  width: 80px;
+  height: 80px;
+  background: #d4af37;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.languages {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.lang-btn {
+  flex: 1;
+  padding: 0.7rem;
+  border: none;
+  cursor: pointer;
+  background: #d4af37;
+  color: black;
+  border-radius: 5px;
+  font-weight: bold;
+}
+.story {
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+.voice-btn {
+  margin-top: 1rem;
+  background: #8e2d2d;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.back-link {
+  display: inline-block;
+  margin-top: 2rem;
+  color: #d4af37;
+  text-decoration: none;
+}

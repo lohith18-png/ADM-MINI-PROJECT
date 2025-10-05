@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Throne and the Dharma</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    :root {
+      --primary: #d4af37;
+      --secondary: #8e2d2d;
+      --dark: #1a1a2e;
+      --light: #e6d6b3;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background: 
+        linear-gradient(rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.95)),
+        url("https://images.unsplash.com/photo-1635249279837-5ca2f5c93aec?ixlib=rb-4.0.3") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px;
+      background: rgba(0, 0, 0, 0.7);
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo {
+      font-size: 2.8rem;
+      color: var(--primary);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+      margin-bottom: 10px;
+      font-family: 'Georgia', serif;
+    }
+
+    .story-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    .chapter-content {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      max-height: 500px;
+      overflow-y: auto;
+      border-left: 4px solid var(--primary);
+    }
+
+    .chapter-content h2 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .chapter-content p {
+      margin-bottom: 1.5rem;
+      text-align: justify;
+      font-size: 1.1rem;
+    }
+
+    .languages {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 1rem;
+      border: 2px solid var(--primary);
+      cursor: pointer;
+      background: transparent;
+      color: var(--primary);
+      border-radius: 8px;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    .lang-btn:hover {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    .audio-controls {
+      display: flex;
+      gap: 1rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .voice-btn {
+      padding: 1rem 2rem;
+      background: var(--secondary);
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .voice-btn:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .voice-btn.pause {
+      background: #2d5c8e;
+    }
+
+    .voice-btn.stop {
+      background: #8e2d2d;
+    }
+
+    .audio-player {
+      width: 100%;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .audio-player.active {
+      display: block;
+    }
+
+    .audio-info {
+      text-align: center;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 20px;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    .back-link:hover {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    @media (max-width: 768px) {
+      .story-container {
+        margin: 1rem;
+        padding: 1.5rem;
+      }
+      
+      .chapter-content {
+        padding: 1.5rem;
+        max-height: 400px;
+      }
+      
+      .languages {
+        flex-direction: column;
+      }
+      
+      .lang-btn {
+        min-width: auto;
+      }
+      
+      .audio-controls {
+        flex-direction: column;
+      }
+      
+      .voice-btn {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">The Throne and the Dharma</div>
+    <div>Yudhishthira ↔ Arulmozhi Varman</div>
+  </header>
+
+  <div class="story-container">
+    <div class="chapter-content" id="storyText">
+      <!-- Content will be loaded here by JavaScript -->
+    </div>
+
+    <div class="languages">
+      <button class="lang-btn active" onclick="showStory('english')">English</button>
+      <button class="lang-btn" onclick="showStory('tamil')">தமிழ்</button>
+    </div>
+
+    <div class="audio-controls">
+      <button class="voice-btn" id="englishPlayBtn" onclick="playVoice('english')">
+        <i class="fas fa-volume-up"></i> Listen in English
+      </button>
+      <button class="voice-btn" id="tamilPlayBtn" onclick="playVoice('tamil')">
+        <i class="fas fa-volume-up"></i> தமிழில் கேளுங்கள்
+      </button>
+      <button class="voice-btn pause" id="pauseBtn" onclick="pauseVoice()" style="display: none;">
+        <i class="fas fa-pause"></i> Pause
+      </button>
+      <button class="voice-btn stop" id="stopBtn" onclick="stopVoice()" style="display: none;">
+        <i class="fas fa-stop"></i> Stop
+      </button>
+    </div>
+
+    <div class="audio-player" id="audioPlayer">
+      <div class="audio-info" id="audioInfo">Now Playing: English Version</div>
+      <audio id="audioElement" controls style="width: 100%;">
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+
+    <a href="index.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+  </div>
+
+  <script>
+    const stories = {
+      english: `
+        <h2>The Throne and the Dharma</h2>
+        <p>The concept of "Kurukshetram" in Ponniyin Selvan begins not on a physical battlefield but within the hallowed chambers of the Chola palace in Thanjavur, where the ailing Emperor Sundara Chozhar lies imprisoned by his own failing body. This chapter establishes the central "dharma yuddha" (righteous war) that will consume every character - a war where the battlefield is the human conscience, and the weapons are duty, loyalty, and moral choices.</p>
+
+        <p>The chapter opens with the stark reality of a kingdom in peril. Sundara Chozhar, once a mighty monarch who expanded Chola territories, now represents the fragility of earthly power. His physical decline mirrors the political instability of his empire, creating a vacuum that attracts ambitious courtiers like vultures to carrion. The emperor's chamber becomes the first "Kurukshetram" - a confined space where the future of an empire will be decided through whispers and intrigues rather than swords and shields.</p>
+
+        <p>Enter the key players in this cosmic drama, each carrying their own understanding of dharma. Crown Prince Aditha Karikalan, stationed in Kanchi, represents the dharma of the warrior - fierce, uncompromising, yet tragically flawed by his haunted past. His internal Kurukshetram is the conflict between his royal duty and his obsessive love for Nandini, a battle that has already claimed pieces of his soul long before the physical conflict begins.</p>
+
+        <p>Across the sea in Lanka, his younger brother Arulmozhi Varman embodies a different aspect of dharma - that of the selfless leader who places his people's welfare above personal ambition. His Kurukshetram is subtler but no less significant: the conflict between his natural humility and the destiny that the people increasingly see written in his character. The common soldiers already call him "Ponniyin Selvan," seeing in him the grace of the river goddess Kaveri, thus setting the stage for his divine destiny.</p>
+
+        <p>The catalyst who enters this charged atmosphere is Vallavarayan Vandiyadevan, whose journey from Kanchi to Thanjavur serves as our introduction to the various battlefields of this epic. His personal Kurukshetram is that of the loyal friend caught between competing loyalties - to the volatile Karikalan who sends him, to the shrewd Kundavai who recruits him, and to his own code of honor.</p>
+
+        <p>The conspiracy finds its generals in Periya Pazhuvettarayar and his mysterious queen Nandini. Pazhuvettarayar's Kurukshetram is that of the elder statesman who believes he serves the empire by supporting Madurantaka, yet fails to see how he's being manipulated. His tragedy is that of good intentions weaponized for destructive purposes, much like Bhishma in the Mahabharata who fought for what he knew was wrong out of loyalty to the throne.</p>
+
+        <p>Nandini represents the most complex battlefield - that of a woman wronged by love, whose personal Kurukshetram has transformed her into an instrument of vengeance. Her every action is a strategic move in a war she's been fighting since her youth, when her love for Karikalan turned to ashes. Now she manipulates the entire Chola court as pieces in her elaborate game of revenge, making the palace itself her Kurukshetram.</p>
+
+        <p>Princess Kundavai in Pazhayarai operates as the Krishna-like strategist of this epic, her Kurukshetram being the delicate balance between her love for her family and her political acumen. She recognizes the various battlefields forming around her and moves to secure the throne for her brothers, understanding that sometimes dharma requires engaging in political warfare to prevent greater destruction.</p>
+
+        <p>The chapter culminates with Vandiyadevan's narrow escape from assassins, signaling that the Kurukshetram has already begun in earnest. The physical violence merely mirrors the psychological and emotional battles being waged in every character's heart. The "throne" represents not just political power but the weight of dharma itself - the burden of righteous rule that each character interprets according to their nature and past experiences.</p>
+
+        <p>Through intricate dialogues and subtle character interactions, Kalki establishes that the real war in Ponniyin Selvan isn't for territory or wealth, but for the soul of the Chola empire. Each character's understanding of their dharma - whether it's Karikalan's warrior code, Arulmozhi's servant leadership, Kundavai's protective strategizing, or Nandini's destructive vengeance - creates multiple overlapping Kurukshetrams where the future of Southern India will be decided.</p>
+
+        <p>The chapter ends with Vandiyadevan embarking for Lanka, carrying not just a secret message but the hopes and fears of an empire on the brink of civil war. The stage is set for a conflict where every character will be tested, every loyalty questioned, and every understanding of dharma challenged in the fiery crucible of the Ponniyin Kurukhshetram.</p>
+      `,
+      tamil: `
+        <h2>அரியணை மற்றும் தர்மம்</h2>
+        <p>பொன்னியின் செல்வன் கதையில் "குருச்சேத்திரம்" என்ற கருத்து உண்மையான போர்வெளியில் அல்ல, தஞ்சாவூர் சோழ அரண்மனையின் பவனங்களில் ஆரம்பிக்கிறது. அங்கு உடல் பலவீனமான சுந்தர சோழர் தன் உடல் நோயால் சிக்கியுள்ளார். இந்த அத்தியாயம், கதாபாத்திரங்களை எல்லாம் சக்கரவர்த்தி சோதனைக்கு உட்படுத்தும் "தர்ம யுத்தம்" என்ற மைய யுத்தத்தை விளக்குகிறது – இதில் யுத்த மைதானம் மனித மனசாட்சி; ஆயுதங்கள் அல்ல, கடமை, நம்பிக்கை, நெறித்தீர்மானங்கள் தான் ஆயுதங்கள்.</p>
+
+        <p>அரண்மனையில் தொடக்கம், சோழர் அரசின் நிலை ஆபத்தானது என வெளிப்படுகிறது. பல ஆண்டுகள் வலிமையான சுந்தர சோழர், சோழப் பிராந்தியங்களை விரிவாக்கியவர், இப்போது உடல் பலவீனம் காரணமாக தனது அதிகாரத்தை தாங்க முடியவில்லை. அவரது உடல் நலம் சோழ பேரரசின் அரசியல் நிலைமையின் அபாதத்தை பிரதிபலிக்கிறது; இதனால் பல அரசாங்க அதிகாரிகள், வலிமை ஆர்வத்தால், அரச அரங்கில் தங்களுடைய ஆதிக்கத்தைக் கட்டுப்படுத்தத் தொடங்குகின்றனர். இதனால், சோழர் அறை தான் முதல் "குருச்சேத்திரம்" ஆக மாறுகிறது – இங்கு மோதல் படைகளால் அல்ல; சொற்கள், மரியாதை மற்றும் சதிகள் மூலம் வருங்காலம் தீர்மானிக்கப்படுகிறது.</p>
+
+        <p>இந்தக் கதை நாயகர்களை அறிமுகப்படுத்துகிறது:</p>
+
+        <p>அதித கறிகலன், காஞ்சியில் இருந்தபடி, போராளியின் தர்மத்தை பிரதிநிதித்துவம் செய்கிறார் – கடுமையானவர், உறுதியானவர், ஆனால் காதல் நந்தினிக்கு அவரது மனதை பாதித்ததால், அவன் உள்ளார்ந்த சிக்கலில் இருக்கிறார். அவரது குருச்சேத்திரம் அரச கடமை மற்றும் காதல் இடையே உள்ள உள்துறை மோதல்.</p>
+
+        <p>அருள்மொழி வர்மன், லங்காவிலிருந்து, மக்கள் நலனை முன்னிறுத்தும் தன்னிச்சையான தலைமை தர்மத்தை எடுத்துக்கொள்கிறார். அவரது குருச்சேத்திரம் அமைதியானது, ஆனால் முக்கியமானது: தன்மையின் பண்புகள், வால்மீகிப் பண்புகள், மக்கள் எதிர்பார்ப்பு ஆகியவற்றின் மோதல். பொதுமக்கள் அவனை "பொன்னியின் செல்வன்" எனக் கண்டு, காவேரி நதியின் அருளைப் போல மதிக்கின்றனர்.</p>
+
+        <p>வள்ளவராயன் வண்டியடேவன், காஞ்சியிலிருந்து தஞ்சாவூர் செல்லும் பயணம் மூலம், பல குருச்சேத்திரங்களை நமக்கு காண்பிக்கிறார். அவனுடைய குருச்சேத்திரம் நம்பிக்கை, நட்பு, கடமை ஆகியவற்றுக்கிடையில் சிக்கல்.</p>
+
+        <p>பெரிய பாழுவேட்டராயர் மற்றும் நந்தினி, சதியின் தலைவர்களாக மாறுகின்றனர்.</p>
+
+        <p>பாழுவேட்டராயரின் குருச்சேத்திரம் நல்ல நோக்கங்களுக்காக தவறான வழியில் செயல்படும் துயரமான நிலை.</p>
+
+        <p>நந்தினி, காதலால் பாதிக்கப்பட்ட பெண், தனது குருச்சேத்திரத்தில் அரச அரங்கில் வெற்றிகரமாக மக்களை கட்டுப்படுத்துகிறார்; இளமை காதல் நஷ்டம், பழிவாங்கல் ஆகியவற்றால் அவள் முழு அரசியலை தன் நெறியில் நடாத்துகிறார்.</p>
+
+        <p>குந்தவை, பாழையாரையில், குடும்பப் பாசம் மற்றும் அரசியல் ஞானம் இடையே சமநிலையை ஏற்படுத்தும் மூலதாரர் போல செயல்படுகிறார்.</p>
+
+        <p>இந்த அத்தியாயம், வண்டியடேவன் கொலைகாரர்களிடமிருந்து தப்பி செல்வதை காட்டியால் முடிகிறது. இதன் மூலம், குருச்சேத்திரம் ஏற்கனவே தொடங்கிவிட்டது; உடல் போராட்டங்கள் மனசாட்சி போராட்டங்களின் பிரதிபலிப்பாக மட்டுமே உள்ளது.</p>
+
+        <p>முடிவில், வண்டியடேவன் லங்காவிற்கு புறப்படுகிறான்; அவர் மட்டுமின்றி ஒரு ரகசியச் செய்தியை மட்டுமல்ல, சோழ அரசின் எதிர்காலம் மற்றும் மக்களின் நம்பிக்கையையும் எடுத்துச் செல்கிறான். இந்தக் கதை, ஒவ்வொரு கதாபாத்திரத்தையும் சோதிக்கும் தர்ம யுத்தத்திற்கான மேடையாக அமைந்துள்ளது – இது சோழராசியின் ஆன்மாவுக்கான போராட்டம் ஆகும்.</p>
+      `
+    };
+
+    // Audio elements
+    let currentAudio = null;
+    let isPaused = false;
+    let currentLanguage = 'english';
+
+    function showStory(lang) {
+      document.getElementById('storyText').innerHTML = stories[lang];
+      currentLanguage = lang;
+      
+      // Update active button
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      
+      // Stop any playing audio
+      stopVoice();
+    }
+
+    function playVoice(lang) {
+      // Stop any currently playing audio
+      stopVoice();
+      
+      currentLanguage = lang;
+      
+      if (lang === 'english') {
+        // Use text-to-speech for English
+        const storyText = document.getElementById('storyText').textContent;
+        const msg = new SpeechSynthesisUtterance(storyText);
+        msg.lang = 'en-US';
+        msg.rate = 0.8;
+        msg.pitch = 1;
+        
+        // Show audio controls
+        document.getElementById('audioPlayer').classList.remove('active');
+        document.getElementById('pauseBtn').style.display = 'inline-flex';
+        document.getElementById('stopBtn').style.display = 'inline-flex';
+        
+        // Update audio info
+        document.getElementById('audioInfo').textContent = 'Now Playing: English Version (Text-to-Speech)';
+        
+        // Store reference to current speech
+        currentAudio = msg;
+        
+        // Speak the text
+        speechSynthesis.speak(msg);
+      } else if (lang === 'tamil') {
+        // Use audio file for Tamil
+        const audioPlayer = document.getElementById('audioElement');
+        audioPlayer.src = 'tamil_chapter1.mp3'; // Replace with actual file path
+        
+        // Show audio player
+        document.getElementById('audioPlayer').classList.add('active');
+        document.getElementById('pauseBtn').style.display = 'inline-flex';
+        document.getElementById('stopBtn').style.display = 'inline-flex';
+        
+        // Update audio info
+        document.getElementById('audioInfo').textContent = 'Now Playing: Tamil Version (Audio File)';
+        
+        // Store reference to current audio
+        currentAudio = audioPlayer;
+        
+        // Play the audio
+        audioPlayer.play();
+      }
+      
+      isPaused = false;
+      updateButtonStates();
+    }
+
+    function pauseVoice() {
+      if (currentLanguage === 'english') {
+        if (isPaused) {
+          speechSynthesis.resume();
+          isPaused = false;
+        } else {
+          speechSynthesis.pause();
+          isPaused = true;
+        }
+      } else if (currentLanguage === 'tamil') {
+        const audioPlayer = document.getElementById('audioElement');
+        if (audioPlayer.paused) {
+          audioPlayer.play();
+          isPaused = false;
+        } else {
+          audioPlayer.pause();
+          isPaused = true;
+        }
+      }
+      
+      updateButtonStates();
+    }
+
+    function stopVoice() {
+      if (currentLanguage === 'english') {
+        speechSynthesis.cancel();
+      } else if (currentLanguage === 'tamil') {
+        const audioPlayer = document.getElementById('audioElement');
+        audioPlayer.pause();
+        audioPlayer.currentTime = 0;
+      }
+      
+      // Hide controls
+      document.getElementById('pauseBtn').style.display = 'none';
+      document.getElementById('stopBtn').style.display = 'none';
+      document.getElementById('audioPlayer').classList.remove('active');
+      
+      currentAudio = null;
+      isPaused = false;
+      updateButtonStates();
+    }
+
+    function updateButtonStates() {
+      const pauseBtn = document.getElementById('pauseBtn');
+      if (isPaused) {
+        pauseBtn.innerHTML = '<i class="fas fa-play"></i> Resume';
+      } else {
+        pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+      }
+    }
+
+    // Load English content by default
+    document.addEventListener('DOMContentLoaded', function() {
+      showStory('english');
+    });
+  </script>
+</body>
+</html>

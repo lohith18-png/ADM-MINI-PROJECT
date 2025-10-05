@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blades of Blood and Vows</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    :root {
+      --primary: #d4af37;
+      --secondary: #8e2d2d;
+      --dark: #1a1a2e;
+      --light: #e6d6b3;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background: 
+        linear-gradient(rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.95)),
+        url("https://images.unsplash.com/photo-1635249279837-5ca2f5c93aec?ixlib=rb-4.0.3") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px;
+      background: rgba(0, 0, 0, 0.7);
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo {
+      font-size: 2.8rem;
+      color: var(--primary);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+      margin-bottom: 10px;
+      font-family: 'Georgia', serif;
+    }
+
+    .story-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    .chapter-content {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      max-height: 500px;
+      overflow-y: auto;
+      border-left: 4px solid var(--primary);
+    }
+
+    .chapter-content h2 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .chapter-content p {
+      margin-bottom: 1.5rem;
+      text-align: justify;
+      font-size: 1.1rem;
+    }
+
+    .languages {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 1rem;
+      border: 2px solid var(--primary);
+      cursor: pointer;
+      background: transparent;
+      color: var(--primary);
+      border-radius: 8px;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    .lang-btn:hover {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    .audio-controls {
+      display: flex;
+      gap: 1rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .voice-btn {
+      padding: 1rem 2rem;
+      background: var(--secondary);
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .voice-btn:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .voice-btn.pause {
+      background: #2d5c8e;
+    }
+
+    .voice-btn.stop {
+      background: #8e2d2d;
+    }
+
+    .audio-player {
+      width: 100%;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .audio-player.active {
+      display: block;
+    }
+
+    .audio-info {
+      text-align: center;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .audio-status {
+      text-align: center;
+      margin-top: 0.5rem;
+      color: var(--light);
+      font-style: italic;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 20px;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    .back-link:hover {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    @media (max-width: 768px) {
+      .story-container {
+        margin: 1rem;
+        padding: 1.5rem;
+      }
+      
+      .chapter-content {
+        padding: 1.5rem;
+        max-height: 400px;
+      }
+      
+      .languages {
+        flex-direction: column;
+      }
+      
+      .lang-btn {
+        min-width: auto;
+      }
+      
+      .audio-controls {
+        flex-direction: column;
+      }
+      
+      .voice-btn {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Blades of Blood and Vows</div>
+    <div>Bhishma ↔ Periya Pazhuvettaraiyar</div>
+  </header>
+
+  <div class="story-container">
+    <div class="chapter-content" id="storyText">
+      <!-- Content will be loaded here by JavaScript -->
+    </div>
+
+    <div class="languages">
+      <button class="lang-btn active" onclick="showStory('english')">English</button>
+      <button class="lang-btn" onclick="showStory('tamil')">தமிழ்</button>
+    </div>
+
+    <div class="audio-controls">
+      <button class="voice-btn" id="englishPlayBtn" onclick="playVoice('english')">
+        <i class="fas fa-volume-up"></i> Listen in English
+      </button>
+      <button class="voice-btn" id="tamilPlayBtn" onclick="playVoice('tamil')">
+        <i class="fas fa-volume-up"></i> தமிழில் கேளுங்கள்
+      </button>
+      <button class="voice-btn pause" id="pauseBtn" onclick="pauseVoice()" style="display: none;">
+        <i class="fas fa-pause"></i> Pause
+      </button>
+      <button class="voice-btn stop" id="stopBtn" onclick="stopVoice()" style="display: none;">
+        <i class="fas fa-stop"></i> Stop
+      </button>
+    </div>
+
+    <div class="audio-player" id="audioPlayer">
+      <div class="audio-info" id="audioInfo">Now Playing: English Version</div>
+      <audio id="audioElement" controls style="width: 100%;">
+        Your browser does not support the audio element.
+      </audio>
+      <div class="audio-status" id="audioStatus"></div>
+    </div>
+
+    <a href="index.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+  </div>
+
+  <script>
+    const stories = {
+      english: `
+        <h2>Blades of Blood and Vows</h2>
+        <p>This chapter delves into the emotional and psychological foundations of the Kurukhshetram, exploring how personal tragedies and broken vows create the weapons that will be wielded in the larger political conflict. The "blades" here are not just physical weapons but the sharp edges of memory, promise, and betrayal that cut deeper than any sword.</p>
+
+        <p>The chapter unfolds through multiple narratives that reveal the backstory of the central conflict. We learn about the tragic love story between Aditha Karikalan and Nandini, which serves as the original Kurukhshetram from which all other battles emanate. Their youthful love, which transcended caste and status, represented a brief moment when personal happiness and duty might have coexisted. But this potential harmony was shattered when Karikalan, in circumstances that remain ambiguous, killed Veerapandiyan, the Pandya prince to whom Nandini was deeply connected.</p>
+
+        <p>This single act created the first "blade of blood" - a weapon that continues to wound both characters years later. Karikalan's internal Kurukhshetram becomes his struggle with guilt and unresolved love, which has curdled into destructive obsession. He remains emotionally frozen at the moment of his greatest moral failure, unable to move forward as a ruler or as a man. His palace in Kanchi becomes a gilded prison where he battles the ghosts of his past, making him vulnerable to the larger political machinations.</p>
+
+        <p>Nandini's transformation from a loving young woman to the "Queen Serpent" of the conspiracy represents another profound Kurukhshetram. Her love, when betrayed, didn't simply vanish but metamorphosed into a cold, calculating hunger for vengeance. Each scene with her reveals another layer of her strategic genius as she turns her personal tragedy into a weapon against the entire Chola dynasty. Her vows are no longer of love but of destruction, and she wields them with the precision of a master swordsman.</p>
+
+        <p>The chapter also introduces the vows that bind other characters to their destinies. Vanathi's timid but genuine love for Arulmozhi creates its own subtle Kurukhshetram - the conflict between her delicate nature and the strength required to stand beside a future emperor. Her fainting spells become symbolic of the overwhelming pressure of royal destiny, yet they conceal a core of steel that will reveal itself when most needed.</p>
+
+        <p>Poonguzhali, the wild boat-woman of the coasts, represents a different kind of vow - one made not to people but to the elements themselves. Her connection to the sea and her uncomplicated love for Arulmozhi create a Kurukhshetram of natural purity versus political complexity. She moves through the story like a force of nature, her loyalties as clear and powerful as the ocean waves.</p>
+
+        <p>Azhwarkadiyan Nambi's religious vows create yet another dimension to the Kurukhshetram. As a Vaishnava spy in a largely Shaivite court, his theological debates mask his intelligence activities, making every conversation a subtle battlefield. His loyalty to Kundavai represents the dharma of service, where his vows as a spy sometimes conflict with his vows as a spiritual seeker.</p>
+
+        <p>The most significant "blade" in this chapter is the oath taken by the conspirators to place Madurantaka on the throne. Periya Pazhuvettarayar genuinely believes this vow serves the empire's stability, creating his personal Kurukhshetram between his good intentions and their destructive potential. His inability to see Nandini's manipulation makes him a tragic figure - a noble warrior fighting for a cause that has been corrupted from within.</p>
+
+        <p>As Vandiyadevan travels to Lanka, each encounter becomes a minor Kurukhshetram where loyalties are tested and character is revealed. His friendship with Kandhamaran, who is torn between their personal bond and his duty to his conspirator father, showcases how the larger conflict creates countless smaller battlefields where good people must choose between competing dharmas.</p>
+
+        <p>The chapter's climax comes with the revelation of Nandini's true connection to the Pandya dynasty, which adds historical and political dimensions to her personal vengeance. Her vow to destroy the Cholas isn't merely emotional but rooted in what she sees as historical justice for her people. This elevates her from a spurned lover to a revolutionary figure, making her Kurukhshetram one of national liberation versus imperial stability.</p>
+
+        <p>Through flashbacks, whispered conversations, and symbolic dreams, Kalki builds a complex tapestry of interconnected vows and betrayals that form the emotional foundation of the epic. The "blades of blood" are shown to be double-edged - they wound the wielder as much as the target, and the vows that characters take often become prisons that define their actions throughout the story.</p>
+
+        <p>The chapter ends with Vandiyadevan reaching the shores of Lanka, carrying with him the weight of all these unresolved conflicts. As he approaches Arulmozhi's camp, the reader understands that he's stepping into another dimension of the Kurukhshetram, where the calm prince represents perhaps the only hope for resolving the countless battles initiated by broken vows and bloodied blades.</p>
+      `,
+      tamil: `
+        <h2>இரத்தம் மற்றும் சத்தியங்களின் வாட்கள்</h2>
+        <p>இந்த அத்தியாயம் குருச்சேத்திரம் என்ற யுத்தத்தின் உணர்ச்சி மற்றும் மனவியல் அடிப்படைகளை ஆராய்கிறது. தனிப்பட்ட துயரங்கள் மற்றும் உடைந்த வாக்குறுதிகள் எவ்வாறு அரசியல் மோதலில் ஆயுதங்களாக மாறுகின்றன என்பதையும் இது விளக்குகிறது. இங்கு "அறுத்தல்கள்" என்பது வெறும் கத்திகள் அல்ல; நினைவுகள், வாக்குகள், வஞ்சனைகள் போன்ற கூர்மையான கருவிகள், எந்த ஆயுதத்தையும் விட ஆழமாக வெட்டும் சக்தியைக் கொண்டவை.</p>
+
+        <p>அத்தியாயம் பல கதைக்களங்களின் வழியாக முன்னெழுகின்றது, முக்கிய மோதலின் பின்னணி வெளிப்படுகிறது. அதீத கறிகலனும் நந்தினியும் நடத்திய துயரமான காதல் கதை, அனைத்து மோதல்களின் மூலக் குருச்சேத்திரமாக அமைந்துள்ளது. அவர்களது இளமை காதல், சமுதாய நிலை மற்றும் தர்மத்தை மீறி இருந்தாலும், தனிப்பட்ட மகிழ்ச்சி மற்றும் கடமையை ஒரே நேரத்தில் வாழ முடியுமென காட்டியது. ஆனால், கறிகலன், சில குழப்பமான சூழ்நிலைகளில், நந்தினிக்கு நெருங்கிய பாண்டியன் வீரபாண்டியனை கொன்ற போது, அந்த சமநிலை முறிந்தது.</p>
+
+        <p>இந்த ஒரு செயலால் முதல் "ரத்தக் கத்தி" உருவானது – அது ஆண்டுகளுக்குப் பிறகும் இருவரையும் புண்படுத்துகிறது. கறிகலனின் உள்ளார்ந்த குருச்சேத்திரம் குற்ற உணர்வு மற்றும் தீராத காதலுடன் போராடும் நிலையாக மாறியுள்ளது. அவன் மிகப்பெரிய தர்ம தவறின் தருணத்தில் உணர்ச்சியினால் உறைந்து நிற்கிறான்; அரசராகவும் மனிதராகவும் முன்னேற முடியாமல் இருக்கிறான். காஞ்சி அரண்மனை, கடந்த கால நிழல்களுடன் போராடும் பொற்கூடு சிறைபிடியாக மாறி, அரசியல் சதிகளுக்கு அவனை எளிதில் பயனாக்குகிறது.</p>
+
+        <p>நந்தினி, இளமைக்காதலி முதல் சதி ராஜ்ஜியத்தின் "பாம்பராணி" ஆக மாறுவது மற்றொரு ஆழமான குருச்சேத்திரத்தை உருவாக்குகிறது. அவளது காதல் வஞ்சனையால் முறியடிக்கப்பட்டு, பழிவாங்கும் ஆர்வமாக மாறியது. ஒவ்வொரு காட்சியும் அவளது வல்லுனர் நுட்பத்தைக் காட்டுகிறது; தனிப்பட்ட துயரத்தை முழு சோழ ராஜ்யத்திற்கான ஆயுதமாக மாற்றுகிறார். அவளது வாக்குறுதிகள் இனிமை காதலுக்காக அல்ல, அழிவுக்காக; அவள் அவற்றை ஒரு திறமைமிக்க கத்திவாளராக துல்லியமாக பயன்படுத்துகிறார்.</p>
+
+        <p>இந்த அத்தியாயம் மற்ற கதாபாத்திரங்களை தங்கள் விதியுடன் இணைக்கும் வாக்குறுதிகளையும் அறிமுகப்படுத்துகிறது:</p>
+
+        <p>வானதி, அருள்மொழி மீது மென்மையான, உண்மையான காதல் கொண்டவர்; இது தனக்கே உரிய நுணுக்கமான குருச்சேத்திரத்தை உருவாக்குகிறது – மென்மையான இயல்பும் எதிர்கால அரசரின் பக்கம் நின்று நிலைநிறுத்தும் பலமும் மோதும் போராட்டம். அவளது மயக்கம் அரச விதியின் அழுத்தத்தை குறிக்கிறது, ஆனால் அவள் உள்ளுணர்வு மிகவும் வலுவானது; அவளது சக்தி அவசியமான நேரத்தில் வெளிப்படும்.</p>
+
+        <p>பூங்குஜலி, கடலோர காடுபோன்ற பெண், வேறுபட்ட வாக்குறுதியைக் கொண்டவர் – அது மக்களுக்கு அல்ல, இயற்கைக்கு. கடலுடன் அவளது இணைப்பு மற்றும் அருள்மொழியைப் பற்றிய அவளது சுத்தமான காதல், இயற்கையின் தூய்மையும் அரசியல் சிக்கலையும் எதிர்கொள்ளும் குருச்சேத்திரமாக மாறுகிறது. அவள் கதையில் இயற்கையின் சக்தி போல நகர்கிறாள்; அவளது விசுவாசமும் கடல் அலைகளின் போல தெளிவானதும் வலிமையானதும்.</p>
+
+        <p>ஆழ்வார்கடியன் நம்பி, மத வாக்குறுதிகள் மூலம் மற்றொரு குருச்சேத்திரத்தை உருவாக்குகிறார். பெரும்பாலும் சிவ சமயத்தில் உள்ள சோழர அரண்மனையில் வைஷ்ணவ புதையலர்; தத்துவ விவாதங்கள் அவரது நுண்ணறிவுப் பணிகளை மறைத்து, ஒவ்வொரு உரையாடலும் நுண் மைதானமாக மாறுகிறது. குந்தவைக்கு விசுவாசம் சேவையின் தர்மமாகும்; சில நேரங்களில் புதையலராகவும் ஆன்மீக ஆர்வலராகவும் உள்ள வாக்குறுதிகள் மோதும்.</p>
+
+        <p>அத்தியாயத்தின் முக்கிய "கத்தி" என்பது மன்னரை பதவிக்கு வைக்க சதி செய்பவர்களின் வாக்குறுதி. பெரிய பாழுவேட்டராயர், இது சோழராசியின் நிலைத்தன்மைக்காகச் செயல் என்று உண்மையாக நம்புகிறார்; நல்ல நோக்கங்களும் அதன் அழிவு திறனும் இடையிலான தனிப்பட்ட குருச்சேத்திரத்தை உருவாக்குகிறது. நந்தினியின் செயல்பாட்டை காண முடியாமல் இருப்பதால், அவர் ஒரு நியாயமான போராளியாக மாறுகிறார் – ஒரு கெட்ட வழியில் திரும்பிய காரணத்திற்காக போராடும் வீரர்.</p>
+
+        <p>வண்டியடேவன் லங்காவிற்கு பயணம் செய்யும் போது, ஒவ்வொரு சந்திப்பும் சிறிய குருச்சேத்திரமாக மாறுகிறது; விசுவாசங்கள் சோதிக்கப்படுகின்றன, கதாபாத்திரங்கள் வெளிப்படுகின்றன. கந்தமரனுடன் நடக்கும் நட்பு, தனிப்பட்ட தொடர்பு மற்றும் அவனது சதிபிதாவின் கடமை இடையே சிக்கல், பெரிய மோதல் எவ்வாறு நுணுக்கமான சிறிய மைதானங்களை உருவாக்குகிறது என்பதைக் காட்டுகிறது.</p>
+
+        <p>அத்தியாயத்தின் உச்ச நிலை, நந்தினியின் பாண்டிய வம்சத்துடன் உண்மையான தொடர்பு வெளிப்படுகிறது; இது அவளது தனிப்பட்ட பழிவாங்கலை வரலாற்று-அரசியல் பரிமாணத்தோடு இணைக்கிறது. சோழரை அழிக்கும் அவளது வாக்கு, உணர்ச்சிப்பூர்வம் மட்டுமல்ல, மக்களுக்கு வரலாற்று நீதி என்று அவள் காணும் காரணத்திற்கும் அடிப்படை. இதனால் அவள் ஒருபோதும் புறக்கணிக்கப்பட்ட காதலியிலிருந்து தேசிய விடுதலை போராளியாக உயர்கிறாள்; அவளது குருச்சேத்திரம் தேசிய விடுதலை மற்றும் பேரரசின் நிலைத்தன்மை இடையேயான மோதலாக மாறுகிறது.</p>
+
+        <p>களஞ்சிய நினைவுகள், கிசுகிசு உரையாடல்கள் மற்றும் குறியீட்டு கனவுகள் மூலம், கல்கி ஒவ்வொரு வாக்குறுதிகளும் வஞ்சனைகளும் இணைந்த, நுட்பமான உணர்ச்சி வலைப்பின்னலாக கதையை அமைக்கிறார். "ரத்தக் கத்திகள்" இருமுக கத்திகள் – பயன்படுத்தும் பாதிப்பும் குற்றம் செய்பவரின் இதயத்தையும் பாதிக்கிறது; கதாபாத்திரங்கள் எடுத்த வாக்குறுதிகள் பெரும்பாலும் அவர்களின் செயல்களை நிர்ணயிக்கும் சிறைபிடியாக மாறுகின்றன.</p>
+
+        <p>அத்தியாயம், வண்டியடேவன் லங்கா கரைக்கு அடைகையில் முடிகிறது; அவன் எடுத்துச் செல்லும் அனைத்து தீராத மோதல்களின் சுமையையும் உடன் கொண்டு வருகிறார். அருள்மொழியின் முகாமின் அருகில் வந்த போது, வாசகர் புரிந்துகொள்கிறார் – அவன் மற்றொரு குருச்சேத்திரத்தின் பரிமாணத்தில் நுழைகிறான்; அந்த அமைதியான ராஜகுமாரன், உடைந்த வாக்குகளும் ரத்தக் கத்திகளும் ஏற்படுத்திய எண்ணற்ற மோதல்களை தீர்க்கும் ஒரே நம்பிக்கையாக இருக்கலாம்.</p>
+      `
+    };
+
+    // Audio elements
+    let currentAudio = null;
+    let isPaused = false;
+    let currentLanguage = 'english';
+
+    function showStory(lang) {
+      document.getElementById('storyText').innerHTML = stories[lang];
+      currentLanguage = lang;
+      
+      // Update active button
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      
+      // Stop any playing audio
+      stopVoice();
+    }
+
+    function playVoice(lang) {
+      // Stop any currently playing audio
+      stopVoice();
+      
+      currentLanguage = lang;
+      
+      if (lang === 'english') {
+        // Use text-to-speech for English
+        const storyText = document.getElementById('storyText').textContent;
+        const msg = new SpeechSynthesisUtterance(storyText);
+        msg.lang = 'en-US';
+        msg.rate = 0.8;
+        msg.pitch = 1;
+        
+        // Show audio controls
+        document.getElementById('audioPlayer').classList.remove('active');
+        document.getElementById('pauseBtn').style.display = 'inline-flex';
+        document.getElementById('stopBtn').style.display = 'inline-flex';
+        
+        // Update audio info
+        document.getElementById('audioInfo').textContent = 'Now Playing: English Version (Text-to-Speech)';
+        document.getElementById('audioStatus').textContent = 'Using browser text-to-speech';
+        
+        // Store reference to current speech
+        currentAudio = msg;
+        
+        // Speak the text
+        speechSynthesis.speak(msg);
+      } else if (lang === 'tamil') {
+        // Try multiple audio file locations for Tamil
+        const audioPlayer = document.getElementById('audioElement');
+        
+        // Try different possible file locations
+        const audioFiles = [
+          'tamil_chapter2.mp3',
+          'audio/tamil_chapter2.mp3',
+          'assets/tamil_chapter2.mp3',
+          'sounds/tamil_chapter2.mp3'
+        ];
+        
+        let audioFound = false;
+        
+        // Test each file location
+        for (let file of audioFiles) {
+          const testAudio = new Audio();
+          testAudio.src = file;
+          testAudio.addEventListener('canplaythrough', function() {
+            audioPlayer.src = file;
+            audioFound = true;
+            startTamilAudio(audioPlayer);
+          });
+          testAudio.addEventListener('error', function() {
+            // Try next file
+          });
+        }
+        
+        if (!audioFound) {
+          // If no audio file found, use text-to-speech as fallback
+          document.getElementById('audioStatus').textContent = 'Audio file not found. Using text-to-speech instead.';
+          const storyText = document.getElementById('storyText').textContent;
+          const msg = new SpeechSynthesisUtterance(storyText);
+          msg.lang = 'ta-IN';
+          msg.rate = 0.8;
+          msg.pitch = 1;
+          
+          // Select Tamil voice if available
+          const voices = speechSynthesis.getVoices();
+          const tamilVoice = voices.find(v => v.lang === 'ta-IN' || v.lang.includes('Tamil'));
+          if (tamilVoice) {
+            msg.voice = tamilVoice;
+          }
+          
+          currentAudio = msg;
+          speechSynthesis.speak(msg);
+        }
+      }
+      
+      isPaused = false;
+      updateButtonStates();
+    }
+
+    function startTamilAudio(audioPlayer) {
+      // Show audio player
+      document.getElementById('audioPlayer').classList.add('active');
+      document.getElementById('pauseBtn').style.display = 'inline-flex';
+      document.getElementById('stopBtn').style.display = 'inline-flex';
+      
+      // Update audio info
+      document.getElementById('audioInfo').textContent = 'Now Playing: Tamil Version (Audio File)';
+      document.getElementById('audioStatus').textContent = 'Playing from audio file';
+      
+      // Store reference to current audio
+      currentAudio = audioPlayer;
+      
+      // Play the audio
+      audioPlayer.play().catch(error => {
+        document.getElementById('audioStatus').textContent = 'Click play button in audio player to start playback';
+      });
+    }
+
+    function pauseVoice() {
+      if (currentLanguage === 'english') {
+        if (isPaused) {
+          speechSynthesis.resume();
+          isPaused = false;
+        } else {
+          speechSynthesis.pause();
+          isPaused = true;
+        }
+      } else if (currentLanguage === 'tamil') {
+        if (currentAudio instanceof HTMLAudioElement) {
+          if (currentAudio.paused) {
+            currentAudio.play();
+            isPaused = false;
+          } else {
+            currentAudio.pause();
+            isPaused = true;
+          }
+        } else {
+          // Text-to-speech fallback
+          if (isPaused) {
+            speechSynthesis.resume();
+            isPaused = false;
+          } else {
+            speechSynthesis.pause();
+            isPaused = true;
+          }
+        }
+      }
+      
+      updateButtonStates();
+    }
+
+    function stopVoice() {
+      if (currentLanguage === 'english' || (currentLanguage === 'tamil' && !(currentAudio instanceof HTMLAudioElement))) {
+        speechSynthesis.cancel();
+      } else if (currentLanguage === 'tamil' && currentAudio instanceof HTMLAudioElement) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+      
+      // Hide controls
+      document.getElementById('pauseBtn').style.display = 'none';
+      document.getElementById('stopBtn').style.display = 'none';
+      document.getElementById('audioPlayer').classList.remove('active');
+      document.getElementById('audioStatus').textContent = '';
+      
+      currentAudio = null;
+      isPaused = false;
+      updateButtonStates();
+    }
+
+    function updateButtonStates() {
+      const pauseBtn = document.getElementById('pauseBtn');
+      if (isPaused) {
+        pauseBtn.innerHTML = '<i class="fas fa-play"></i> Resume';
+      } else {
+        pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+      }
+    }
+
+    // Load English content by default
+    document.addEventListener('DOMContentLoaded', function() {
+      showStory('english');
+      
+      // Initialize voices for text-to-speech
+      speechSynthesis.onvoiceschanged = () => {
+        console.log('Voices loaded');
+      };
+    });
+  </script>
+</body>
+</html>

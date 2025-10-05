@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Battle Without Arrows</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    :root {
+      --primary: #d4af37;
+      --secondary: #8e2d2d;
+      --dark: #1a1a2e;
+      --light: #e6d6b3;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background: 
+        linear-gradient(rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.95)),
+        url("https://images.unsplash.com/photo-1635249279837-5ca2f5c93aec?ixlib=rb-4.0.3") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px;
+      background: rgba(0, 0, 0, 0.7);
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo {
+      font-size: 2.8rem;
+      color: var(--primary);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+      margin-bottom: 10px;
+      font-family: 'Georgia', serif;
+    }
+
+    .story-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    .chapter-content {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      max-height: 500px;
+      overflow-y: auto;
+      border-left: 4px solid var(--primary);
+    }
+
+    .chapter-content h2 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .chapter-content p {
+      margin-bottom: 1.5rem;
+      text-align: justify;
+      font-size: 1.1rem;
+    }
+
+    .languages {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 1rem;
+      border: 2px solid var(--primary);
+      cursor: pointer;
+      background: transparent;
+      color: var(--primary);
+      border-radius: 8px;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    .lang-btn:hover {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    .audio-controls {
+      display: flex;
+      gap: 1rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .voice-btn {
+      padding: 1rem 2rem;
+      background: var(--secondary);
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .voice-btn:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .voice-btn.pause {
+      background: #2d5c8e;
+    }
+
+    .voice-btn.stop {
+      background: #8e2d2d;
+    }
+
+    .audio-player {
+      width: 100%;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .audio-player.active {
+      display: block;
+    }
+
+    .audio-info {
+      text-align: center;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .audio-status {
+      text-align: center;
+      margin-top: 0.5rem;
+      color: var(--light);
+      font-style: italic;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 20px;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    .back-link:hover {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    /* Enhanced scrollbar for better readability */
+    .chapter-content::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .chapter-content::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+    }
+
+    .chapter-content::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .chapter-content::-webkit-scrollbar-thumb:hover {
+      background: #b8941f;
+    }
+
+    @media (max-width: 768px) {
+      .story-container {
+        margin: 1rem;
+        padding: 1.5rem;
+      }
+      
+      .chapter-content {
+        padding: 1.5rem;
+        max-height: 400px;
+      }
+      
+      .languages {
+        flex-direction: column;
+      }
+      
+      .lang-btn {
+        min-width: auto;
+      }
+      
+      .logo {
+        font-size: 2.2rem;
+      }
+      
+      .audio-controls {
+        flex-direction: column;
+      }
+      
+      .voice-btn {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 15px;
+      }
+      
+      .logo {
+        font-size: 1.8rem;
+      }
+      
+      .story-container {
+        padding: 1rem;
+      }
+      
+      .chapter-content {
+        padding: 1rem;
+        max-height: 350px;
+      }
+      
+      .voice-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">The Battle Without Arrows</div>
+    <div>Krishna ↔ Azhwarkadiyaan Nambi</div>
+  </header>
+
+  <div class="story-container">
+    <div class="chapter-content" id="storyText">
+      <!-- Content will be loaded here by JavaScript -->
+    </div>
+
+    <div class="languages">
+      <button class="lang-btn active" onclick="showStory('english')">English</button>
+      <button class="lang-btn" onclick="showStory('tamil')">தமிழ்</button>
+    </div>
+
+    <div class="audio-controls">
+      <button class="voice-btn" id="englishPlayBtn" onclick="playVoice('english')">
+        <i class="fas fa-volume-up"></i> Listen in English
+      </button>
+      <button class="voice-btn" id="tamilPlayBtn" onclick="playVoice('tamil')">
+        <i class="fas fa-volume-up"></i> தமிழில் கேளுங்கள்
+      </button>
+      <button class="voice-btn pause" id="pauseBtn" onclick="pauseVoice()" style="display: none;">
+        <i class="fas fa-pause"></i> Pause
+      </button>
+      <button class="voice-btn stop" id="stopBtn" onclick="stopVoice()" style="display: none;">
+        <i class="fas fa-stop"></i> Stop
+      </button>
+    </div>
+
+    <div class="audio-player" id="audioPlayer">
+      <div class="audio-info" id="audioInfo">Now Playing: English Version</div>
+      <audio id="audioElement" controls style="width: 100%;">
+        Your browser does not support the audio element.
+      </audio>
+      <div class="audio-status" id="audioStatus"></div>
+    </div>
+
+    <a href="index.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+  </div>
+
+  <script>
+    const stories = {
+      english: `
+        <h2>The Battle Without Arrows</h2>
+        <p>This chapter culminates in the Kadambur gathering, where the various Kurukhshetrams converge in a psychological and political confrontation that proves more decisive than any military battle. The "arrows" here are words, glances, strategic silences, and emotional manipulations that wound more deeply than physical weapons.</p>
+
+        <p>The chapter opens with the various players arriving at Kadambur, each carrying their personal Kurukhshetrams into the larger battlefield. The palace itself becomes a metaphorical Kurukshetram - its dark corridors representing the hidden intentions of the conspirators, its grand halls the public arena where reputations will be made and destroyed, its secret passages the routes through which both salvation and doom may come.</p>
+
+        <p>Nandini's strategy unfolds with military precision, her "battle without arrows" consisting of carefully orchestrated psychological operations. Each conversation she engineers, each seating arrangement she designs, each entertainment she plans serves as a strategic move in her non-violent warfare. Her understanding of human psychology becomes her deadliest weapon.</p>
+
+        <p>The first major engagement in this battle is the isolation and attempted elimination of Vandiyadevan. This sequence demonstrates how physical danger persists even in a "battle without arrows," but the real warfare is psychological. Vandiyadevan's imprisonment, the psychological torture of uncertainty, and his eventual escape through cleverness rather than strength show that this Kurukhshetram rewards intelligence over brute force.</p>
+
+        <p>The central confrontation between Nandini and Aditha Karikalan represents the emotional core of the chapter's Kurukhshetram. Their private meeting becomes a battlefield where years of repressed pain, betrayal, and unresolved love are weaponized. Nandini's words are her arrows, each one carefully crafted to hit Karikalan's deepest vulnerabilities. His defensive fortifications of pride and power crumble before her psychological assault, leaving him emotionally shattered.</p>
+
+        <p>Karikalan's internal Kurukhshetram during this confrontation is particularly devastating. We see him wrestling with his love for the woman Nandini was and his horror at the woman she has become. His warrior skills are useless against her emotional warfare, his physical courage meaningless in the face of her psychological onslaught. This battle destroys not his body but his spirit, leaving him a broken man even before his physical death.</p>
+
+        <p>Meanwhile, the larger political Kurukhshetram plays out in the public spaces of Kadambur. Kundavai's subtle counter-moves against the conspirators, her strategic alliances with neutral chieftains, and her careful protection of Vanathi show a different style of non-violent warfare - one aimed at preservation rather than destruction.</p>
+
+        <p>Azhwarkadiyan Nambi's intelligence activities create a shadow Kurukhshetram beneath the visible one. His movements through secret passages, his eavesdropping on crucial conversations, and his timely interventions demonstrate how information warfare can be more important than physical combat in such political battles.</p>
+
+        <p>The various minor characters each have their small Kurukhshetrams to fight. Kandhamaran's conflict between friendship and family loyalty, Vanathi's battle between her timid nature and the courage required to warn others, even the servants' quiet choices about which master to serve - all contribute to the larger outcome.</p>
+
+        <p>The chapter's title "Battle Without Arrows" proves ironically prophetic when real violence does erupt, but it's the psychological aftermath that matters most. Vandiyadevan's branding as a traitor, Karikalan's emotional destruction, the conspirators' temporary victory - these are the real outcomes that will shape the empire's future far more than any physical clashes.</p>
+
+        <p>The gathering storm of the larger Kurukhshetram breaks into open conflict after Kadambur, but this chapter demonstrates that the decisive battles have already been fought and won through means other than military force. Nandini's psychological destruction of Karikalan proves more effective than any assassination attempt, while Kundavai's preservation of key alliances creates the foundation for eventual victory.</p>
+
+        <p>The chapter ends with the various characters leaving Kadambur, carrying the wounds and victories from this unique battlefield. Some are broken, some are triumphant, but all are changed by having fought in a Kurukhshetram where the most dangerous weapons were invisible, the deepest wounds were psychological, and the most lasting victories were won not with arrows but with wisdom, courage, and strategic brilliance.</p>
+
+        <p>Through this "battle without arrows," Kalki makes the profound point that the most important conflicts in history are often decided not on physical battlefields but in the hearts and minds of those who wield power. The true Kurukhshetram of Ponniyin Selvan is ultimately about dharma - about finding the righteous path through a maze of political, emotional, and psychological challenges where conventional weapons are useless and only moral clarity can prevail.</p>
+      `,
+      tamil: `
+        <h2>அம்புகள் இல்லாத போர்</h2>
+        <p>இந்த அத்தியாயம் கடம்பூர் கூட்டத்தில் முடிவுக்கு வருகிறது, அங்கு பல்வேறு குருச்சேத்திரங்கள் மனோதத்துவ மற்றும் அரசியல் மோதலில் ஒன்றிணைகின்றன, இது எந்த படைபோரையும் விட மிகவும் தீர்மானகரமானது என்பதை நிரூபிக்கிறது. இங்கு "அம்புகள்" என்பதன் பொருள், பார்வைகள், உத்தராந்திர அமைதியான செயல்கள் மற்றும் உணர்ச்சி கையாளுதல்களை குறிக்கிறது; இவை உடல் ஆயுதங்களை விட ஆழமாக காயப்படுத்துகின்றன.</p>
+
+        <p>இந்த அத்தியாயம் பல்வேறு வீரர்கள் கடம்பூருக்கு வருவதுடன் தொடங்குகிறது. ஒவ்வொருவரும் தங்கள் தனிப்பட்ட குருச்சேத்திரங்களை பெரிய போர்க்களத்திற்கு கொண்டு வருகிறார்கள். அரண்மனை ஒரு உருவக குருச்சேத்திரமாக மாறுகிறது – அதன் இருண்ட தாழ்வாரங்கள் சதிகாரர்களின் மறைக்கப்பட்ட நோக்கங்களை பிரதிநிதித்துவப்படுத்துகின்றன, பெரிய அரங்குகள் மக்கள் அரங்கு ஆகி புகழ் உருவாக்கப்படுவதும் அழிக்கப்படுவதும் நடக்கின்றன, ரகசிய பாதைகள் இரட்சிப்பு மற்றும் அழிவிற்கு வழிகளைத் தருகின்றன.</p>
+
+        <p>நந்தினியின் உத்திகள் மிகவும் துல்லியமாக விரிகின்றன. அவளது "அம்புகள் இல்லாத போர்" கவனமாக ஒருங்கிணைக்கப்பட்ட மனோதத்துவ செயல்பாடுகளைக் கொண்டுள்ளது. அவள் திட்டமிடும் ஒவ்வொரு உரையாடலும், ஒவ்வொரு இருக்கை ஏற்பாடும், ஒவ்வொரு பொழுதுபோக்கும் அவளது அகிம்சைப் போரில் ஒரு மனோதத்துவ நகர்வாக செயல்படுகிறது. மனித மனதைப் பற்றிய அவளது ஆழமான புரிதல், அவளின் மிகக் கொடிய ஆயுவமாக மாறுகிறது.</p>
+
+        <p>இந்த போரில் முதல் முக்கிய ஈடுபாடு வண்டியாதேவனின் தனிமைப்படுத்தல் மற்றும் உயிரைக் காப்பாற்றும் முயற்சி ஆகும். இது "அம்புகள் இல்லாத போரில்" உடல் ஆபத்து எவ்வாறு தொடர்கிறது என்பதை காட்டுகிறது, ஆனால் உண்மையான போர்த்தொடர் மனோதத்துவமாகும். வண்டியாதேவனின் சிறைப்படுத்தல், நட்சத்திரம் போல் எதிர்பாராத நிகழ்வுகள், மற்றும் வலிமைக்கு பதிலாக புத்திசாலித்தனத்தை பயன்படுத்தி இறுதி தப்பிப்பை அடைவது, இந்த குருச்சேத்திரத்தில் ஆற்றல் சண்டையை விட புத்திசாலித்தனம் முக்கியமாக உள்ளது என்பதைக் காட்டுகிறது.</p>
+
+        <p>நந்தினி மற்றும் ஆதித்த கரிகாலனுக்கு இடையேயான மைய மோதல் அத்தியாயத்தின் குருச்சேத்திரத்தின் உணர்ச்சி மையத்தை பிரதிநிதித்துவப்படுத்துகிறது. அவர்களின் தனிப்பட்ட சந்திப்பு ஒரு போர்க்களமாக மாறுகிறது; ஆண்டுகளாக அடுக்கப்பட்ட வலி, துரோகம், தீர்க்கப்படாத காதல் ஆகியவை ஆயுதமாக்கப்படுகின்றன. நந்தினியின் வார்த்தைகள் அவளுடைய அம்புகள்; ஒவ்வொன்றும் கரிகாலனின் ஆழமான பலவீனங்களைத் தாக்க கவனமாக உருவாக்கப்பட்டவை. பெருமை மற்றும் சக்தியின் அவரது தற்காப்பு கோட்டைகள், அவளுடைய மனோதத்துவ தாக்குதலுக்கு முன் சரிகின்றன, அவரை உணர்ச்சி ரீதியாக நொறுக்குகின்றன.</p>
+
+        <p>இந்த மோதலின் போது கரிகாலனின் உள் குருச்சேத்திரம் குறிப்பாக அழிவுக்குரியது. நந்தினி மீதான அவரது காதலும், அவளின் மாறிய தன்மையுடனான பயமும் இதில் மோதுகின்றன. அவரது வீரத்திறன், அவளது உணர்ச்சிப்பூர்வமான போர்த்தொடருக்கு பயனற்றதாகிறது; உடல் தைரியம், மனோதத்துவ தாக்குதலுக்கு முன் அர்த்தமற்றதாகிறது. இந்தப் போர் அவரது உடலை அழிக்கவில்லை, ஆனால் அவரது ஆவியை உடைத்து, அவரை உடைந்த மனிதனாக மாற்றுகிறது.</p>
+
+        <p>இதற்கிடையில், பெரிய அரசியல் குருச்சேத்திரம் கடம்பூரின் பொது இடங்களில் விளையாடுகிறது. சதிகாரர்களுக்கு எதிரான குந்தவையின் நுட்பமான எதிர்-நகர்வுகள், நடுநிலை தலைவர்களுடனான அவளது உத்தராந்திர கூட்டணிகள், வனதியின் கவனமான பாதுகாப்பு – எல்லாம் அழிவுக்கு பதிலாக பாதுகாப்பை நோக்கமாகக் கொண்ட அகிம்சைப் போரின் வேறுபட்ட பாணியைக் காட்டுகின்றன.</p>
+
+        <p>அழ்வர்கடியன் நம்பியின் புலனாய்வு செயல்பாடுகள் கண்ணுக்கு தெரியாத நிழல் குருச்சேத்திரத்தை உருவாக்குகின்றன. ரகசிய பாதைகள் வழியாக அவரது இயக்கங்கள், முக்கிய உரையாடல்களை கேட்பது, சரியான நேரத்தில் தலையீடுகள் போன்ற அரசியல் போர்த்தொடர்கள், உடல் சண்டையை விட முக்கியமானவை என்பதை நிரூபிக்கின்றன.</p>
+
+        <p>பல சிறிய கதாபாத்திரங்கள் ஒவ்வொருவரும் தங்கள் சிறிய குருச்சேத்திரங்களை போராட வேண்டும். நட்பு மற்றும் குடும்ப விசுவாசத்திற்கு இடையிலான மோதல்கள், பயம் மற்றும் தைரியத்திற்கிடையிலான போராட்டங்கள், எந்த அதிகாரத்திற்கு சேவை செய்ய வேண்டும் என்பதில் எடுத்துக்கொள்ளும் அமைதியான தேர்வுகள் – அனைத்தும் பெரிய விளைவுக்கு பங்களிக்கின்றன.</p>
+
+        <p>இந்த அத்தியாயத்தின் தலைப்பு "அம்புகள் இல்லாத போர்". உண்மையான வன்முறை வெடிக்கும் போது முரண்பாடாக தீர்க்கப்படுகிறது, ஆனால் மனோதத்துவ பின்விளைவுகள் மிகவும் முக்கியமானவை. வண்டியாதேவனின் துரோகி நிலை, கரிகாலனின் உணர்ச்சி அழிவு, சதிகாரர்களின் தற்காலிக வெற்றி – இவை பேரரசின் எதிர்காலத்தை எந்த உடல் மோதல்களையும் விட அதிகமாக வடிவமைக்கும் உண்மையான விளைவுகள்.</p>
+
+        <p>பெரிய குருச்சேத்திரத்தின் கூட்டம், கடம்பூருக்குப் பிறகு திறந்த மோதலாக உடைகிறது. ஆனால் இந்த அத்தியாயம் நிரூபிக்கிறது: தீர்மானமான போர்கள் ஏற்கனவே போராடப்பட்டு, இராணுவ சக்தியைத் தவிர்த்து வென்றுள்ளன. கரிகாலனின் மனோதத்துவ அழிவு எந்த படுகொலை முயற்சியையும் விட அதிகமான தாக்கத்தை ஏற்படுத்துகிறது; குந்தவையின் முக்கிய கூட்டணிகளை பாதுகாத்தல் இறுதி வெற்றிக்கான அடித்தளத்தை உருவாக்குகிறது.</p>
+
+        <p>இந்த அத்தியாயம் பல கதாபாத்திரங்கள் கடம்பூரை விட்டு வெளியேறுவதுடன் முடிகிறது. அவர்கள் காயங்கள் மற்றும் வெற்றிகளை சுமந்து செல்கின்றனர். சிலர் உடைந்துவிட்டனர், சிலர் வெற்றி பெற்றனர், ஆனால் அனைவரும் ஒரே குருச்சேத்திரத்தில் போராடியதால் மாற்றப்பட்டனர். மிக ஆபத்தான ஆயுதங்கள் கண்ணுக்கு தெரியாதவை; ஆழமான காயங்கள் மனோதத்துவமானவை; நீடித்த வெற்றிகள் அம்புகளால் அல்ல, ஞானம், தைரியம் மற்றும் உத்தராந்திர புத்திசாலித்தனத்தால் வெல்லப்பட்டன.</p>
+
+        <p>இந்த "அம்புகள் இல்லாத போர்" மூலம் கல்கி கூறுகிறார்: வரலாற்றில் மிக முக்கியமான மோதல்கள் பெரும்பாலும் உடல் போர்க்களங்களில் அல்ல; அதிகாரம் வகிக்கும்வர்களின் இதயங்கள் மற்றும் மனதில் முடிவடைகின்றன. பொன்னியின் செல்வனின் உண்மையான குருச்சேத்திரம் தர்மத்தைப் பற்றியது – அரசியல், உணர்ச்சி மற்றும் மனோதத்துவ சவால்களின் வழியாக நேர்மையான பாதையை கண்டறிதல். பாரம்பரிய ஆயுதங்கள் பயனற்றவை; தார்மீக தெளிவு மட்டுமே வெல்ல முடியும்.</p>
+      `
+    };
+
+    // Audio elements
+    let currentAudio = null;
+    let isPaused = false;
+    let currentLanguage = 'english';
+
+    function showStory(lang) {
+      document.getElementById('storyText').innerHTML = stories[lang];
+      currentLanguage = lang;
+      
+      // Update active button
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      
+      // Stop any playing audio
+      stopVoice();
+    }
+
+    function playVoice(lang) {
+      // Stop any currently playing audio
+      stopVoice();
+      
+      currentLanguage = lang;
+      
+      if (lang === 'english') {
+        // Use text-to-speech for English
+        const storyText = document.getElementById('storyText').textContent;
+        const msg = new SpeechSynthesisUtterance(storyText);
+        msg.lang = 'en-US';
+        msg.rate = 0.8;
+        msg.pitch = 1;
+        
+        // Show audio controls
+        document.getElementById('audioPlayer').classList.remove('active');
+        document.getElementById('pauseBtn').style.display = 'inline-flex';
+        document.getElementById('stopBtn').style.display = 'inline-flex';
+        
+        // Update audio info
+        document.getElementById('audioInfo').textContent = 'Now Playing: English Version (Text-to-Speech)';
+        document.getElementById('audioStatus').textContent = 'Using browser text-to-speech';
+        
+        // Store reference to current speech
+        currentAudio = msg;
+        
+        // Speak the text
+        speechSynthesis.speak(msg);
+      } else if (lang === 'tamil') {
+        // Try multiple audio file locations for Tamil
+        const audioPlayer = document.getElementById('audioElement');
+        
+        // Try different possible file locations
+        const audioFiles = [
+          'tamil_chapter5.mp3',
+          'audio/tamil_chapter5.mp3',
+          'assets/tamil_chapter5.mp3',
+          'sounds/tamil_chapter5.mp3'
+        ];
+        
+        let audioFound = false;
+        
+        // Test each file location
+        for (let file of audioFiles) {
+          const testAudio = new Audio();
+          testAudio.src = file;
+          testAudio.addEventListener('canplaythrough', function() {
+            audioPlayer.src = file;
+            audioFound = true;
+            startTamilAudio(audioPlayer);
+          });
+          testAudio.addEventListener('error', function() {
+            // Try next file
+          });
+        }
+        
+        if (!audioFound) {
+          // If no audio file found, use text-to-speech as fallback
+          document.getElementById('audioStatus').textContent = 'Audio file not found. Using text-to-speech instead.';
+          const storyText = document.getElementById('storyText').textContent;
+          const msg = new SpeechSynthesisUtterance(storyText);
+          msg.lang = 'ta-IN';
+          msg.rate = 0.8;
+          msg.pitch = 1;
+          
+          // Select Tamil voice if available
+          const voices = speechSynthesis.getVoices();
+          const tamilVoice = voices.find(v => v.lang === 'ta-IN' || v.lang.includes('Tamil'));
+          if (tamilVoice) {
+            msg.voice = tamilVoice;
+          }
+          
+          currentAudio = msg;
+          speechSynthesis.speak(msg);
+        }
+      }
+      
+      isPaused = false;
+      updateButtonStates();
+    }
+
+    function startTamilAudio(audioPlayer) {
+      // Show audio player
+      document.getElementById('audioPlayer').classList.add('active');
+      document.getElementById('pauseBtn').style.display = 'inline-flex';
+      document.getElementById('stopBtn').style.display = 'inline-flex';
+      
+      // Update audio info
+      document.getElementById('audioInfo').textContent = 'Now Playing: Tamil Version (Audio File)';
+      document.getElementById('audioStatus').textContent = 'Playing from audio file';
+      
+      // Store reference to current audio
+      currentAudio = audioPlayer;
+      
+      // Play the audio
+      audioPlayer.play().catch(error => {
+        document.getElementById('audioStatus').textContent = 'Click play button in audio player to start playback';
+      });
+    }
+
+    function pauseVoice() {
+      if (currentLanguage === 'english') {
+        if (isPaused) {
+          speechSynthesis.resume();
+          isPaused = false;
+        } else {
+          speechSynthesis.pause();
+          isPaused = true;
+        }
+      } else if (currentLanguage === 'tamil') {
+        if (currentAudio instanceof HTMLAudioElement) {
+          if (currentAudio.paused) {
+            currentAudio.play();
+            isPaused = false;
+          } else {
+            currentAudio.pause();
+            isPaused = true;
+          }
+        } else {
+          // Text-to-speech fallback
+          if (isPaused) {
+            speechSynthesis.resume();
+            isPaused = false;
+          } else {
+            speechSynthesis.pause();
+            isPaused = true;
+          }
+        }
+      }
+      
+      updateButtonStates();
+    }
+
+    function stopVoice() {
+      if (currentLanguage === 'english' || (currentLanguage === 'tamil' && !(currentAudio instanceof HTMLAudioElement))) {
+        speechSynthesis.cancel();
+      } else if (currentLanguage === 'tamil' && currentAudio instanceof HTMLAudioElement) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+      
+      // Hide controls
+      document.getElementById('pauseBtn').style.display = 'none';
+      document.getElementById('stopBtn').style.display = 'none';
+      document.getElementById('audioPlayer').classList.remove('active');
+      document.getElementById('audioStatus').textContent = '';
+      
+      currentAudio = null;
+      isPaused = false;
+      updateButtonStates();
+    }
+
+    function updateButtonStates() {
+      const pauseBtn = document.getElementById('pauseBtn');
+      if (isPaused) {
+        pauseBtn.innerHTML = '<i class="fas fa-play"></i> Resume';
+      } else {
+        pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+      }
+    }
+
+    // Load English content by default
+    document.addEventListener('DOMContentLoaded', function() {
+      showStory('english');
+      
+      // Initialize voices for text-to-speech
+      speechSynthesis.onvoiceschanged = () => {
+        console.log('Voices loaded');
+      };
+    });
+  </script>
+</body>
+</html>

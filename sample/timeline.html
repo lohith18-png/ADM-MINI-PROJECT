@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timeline - Ponniyan Kurusathram</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    :root {
+      --primary: #d4af37;
+      --secondary: #8e2d2d;
+      --dark: #1a1a2e;
+      --light: #e6d6b3;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background: 
+        linear-gradient(rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.95)),
+        url("https://images.unsplash.com/photo-1635249279837-5ca2f5c93aec?ixlib=rb-4.0.3") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px;
+      background: rgba(0, 0, 0, 0.7);
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo {
+      font-size: 2.8rem;
+      color: var(--primary);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+      margin-bottom: 10px;
+      font-family: 'Georgia', serif;
+    }
+
+    nav {
+      background: rgba(0, 0, 0, 0.8);
+      padding: 15px 0;
+      margin-top: 15px;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .section-title {
+      color: var(--primary);
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    /* Timeline Styles */
+    .timeline {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      background-color: var(--primary);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -3px;
+    }
+
+    .timeline-item {
+      padding: 10px 40px;
+      position: relative;
+      width: 50%;
+      box-sizing: border-box;
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      right: -13px;
+      background-color: var(--dark);
+      border: 4px solid var(--primary);
+      top: 15px;
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    .left {
+      left: 0;
+    }
+
+    .right {
+      left: 50%;
+    }
+
+    .left::before {
+      content: " ";
+      height: 0;
+      position: absolute;
+      top: 22px;
+      width: 0;
+      z-index: 1;
+      right: 30px;
+      border: medium solid var(--primary);
+      border-width: 10px 0 10px 10px;
+      border-color: transparent transparent transparent var(--primary);
+    }
+
+    .right::before {
+      content: " ";
+      height: 0;
+      position: absolute;
+      top: 22px;
+      width: 0;
+      z-index: 1;
+      left: 30px;
+      border: medium solid var(--primary);
+      border-width: 10px 10px 10px 0;
+      border-color: transparent var(--primary) transparent transparent;
+    }
+
+    .right::after {
+      left: -13px;
+    }
+
+    .timeline-content {
+      padding: 20px 30px;
+      background: linear-gradient(145deg, #2d2d4e, #232340);
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      border-left: 5px solid var(--primary);
+    }
+
+    .timeline-content h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .timeline-content p {
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+
+    .timeline-period {
+      font-weight: bold;
+      color: var(--light);
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 40px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+      padding: 12px 24px;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    .back-link:hover {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    @media (max-width: 768px) {
+      .timeline::after {
+        left: 31px;
+      }
+      
+      .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+      }
+      
+      .timeline-item::before {
+        left: 60px;
+        border: medium solid var(--primary);
+        border-width: 10px 10px 10px 0;
+        border-color: transparent var(--primary) transparent transparent;
+      }
+      
+      .left::after, .right::after {
+        left: 18px;
+      }
+      
+      .right {
+        left: 0%;
+      }
+      
+      .container {
+        padding: 15px;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Ponniyin Kurusathram</div>
+    <div>Epic Timeline</div>
+    
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="characters.html">Characters</a></li>
+        <li><a href="timeline.html">Timeline</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1 class="section-title">Historical Timeline - Parallel Eras</h1>
+    
+    <div class="timeline">
+      <!-- Timeline Item 1 - Early Periods -->
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <div class="timeline-period">3rd Century BCE - 3rd Century CE</div>
+          <h3>Sangam Age Beginnings</h3>
+          <p>Early Chola kings establish their rule in the fertile Kaveri basin, with the Sangam literature documenting their early history and culture.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <div class="timeline-period">Dvapara Yuga (Approx. 3100 BCE)</div>
+          <h3>Birth of Pandavas and Kauravas</h3>
+          <p>The Kuru dynasty sees the birth of the Pandava brothers and their cousins, the Kauravas, setting the stage for the great epic conflict.</p>
+        </div>
+      </div>
+      
+      <!-- Timeline Item 2 -->
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <div class="timeline-period">848-871 CE</div>
+          <h3>Vijayalaya Chola's Reign</h3>
+          <p>Vijayalaya Chola captures Thanjavur and establishes the medieval Chola dynasty, marking the rebirth of Chola power after centuries of Pallava dominance.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <div class="timeline-period">Pre-Kurukshetra Era</div>
+          <h3>Education at Gurukul</h3>
+          <p>The Pandava and Kaurava princes receive education in warfare, statecraft, and philosophy under the guidance of gurus Dronacharya and Kripacharya.</p>
+        </div>
+      </div>
+      
+      <!-- Timeline Item 3 -->
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <div class="timeline-period">907-955 CE</div>
+          <h3>Parantaka Chola I Reign</h3>
+          <p>Parantaka Chola I expands the empire, conquering Pandya territory and earning the title "Madurai Konda" (Conqueror of Madurai).</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <div class="timeline-period">Pre-Kurukshetra Era</div>
+          <h3>Draupadi's Swayamvar</h3>
+          <p>Arjuna wins Draupadi's hand in marriage at her swayamvar, leading to the Pandavas' alliance with Panchala and increasing their political strength.</p>
+        </div>
+      </div>
+      
+      <!-- Timeline Item 4 -->
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <div class="timeline-period">956-957 CE</div>
+          <h3>Gandaraditya's Brief Reign</h3>
+          <p>Gandaraditya Chola rules briefly before his untimely death, creating uncertainty in the Chola succession line.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <div class="timeline-period">Pre-Kurukshetra Era</div>
+          <h3>Indraprastha Kingdom</h3>
+          <p>The Pandavas establish their magnificent capital at Indraprastha after receiving half of the Kuru kingdom, with Krishna's guidance in building the city.</p>
+        </div>
+      </div>
+      
+      <!-- Timeline Item 5 -->
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <div class="timeline-period">957-973 CE</div>
+          <h3>Arinjaya and Parantaka II</h3>
+          <p>Arinjaya Chola rules briefly before his death, followed by Parantaka Chola II (Sundara Chola) who stabilizes the empire after internal conflicts.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <div class="timeline-period">Pre-Kurukshetra Era</div>
+          <h3>Rajasuya Yagna</h3>
+          <p>Yudhishthira performs the Rajasuya sacrifice, establishing Pandava supremacy over all kingdoms and triggering Duryodhana's envy.</p>
+        </div>
+      </div>
+      
+      <!-- Timeline Item 6 -->
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <div class="timeline-period">973-985 CE</div>
+          <h3>Uttama Chola's Reign</h3>
+          <p>Uttama Chola rules after the mysterious death of Aditya Karikalan, maintaining stability in the empire before Rajaraja Chola I ascends the throne.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <div class="timeline-period">Pre-Kurukshetra Era</div>
+          <h3>The Dice Game</h3>
+          <p>Yudhishthira loses his kingdom, wealth, brothers, and Draupadi in a rigged game of dice, leading to the Pandavas' 13-year exile.</p>
+        </div>
+      </div>
+      
+      <!-- Timeline Item 7 -->
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <div class="timeline-period">985-1014 CE</div>
+          <h3>Rajaraja Chola I Reign</h3>
+          <p>Rajaraja Chola I expands the empire, builds the Brihadeeswarar Temple, and establishes Chola naval power across the Indian Ocean.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <div class="timeline-period">Pre-Kurukshetra Era</div>
+          <h3>Pandava Exile</h3>
+          <p>The Pandavas endure 13 years of exile after losing their kingdom to the Kauravas in a game of dice, preparing for the inevitable war.</p>
+        </div>
+      </div>
+      
+      <!-- Timeline Item 8 -->
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <div class="timeline-period">1010 CE</div>
+          <h3>Brihadeeswarar Temple Completion</h3>
+          <p>The magnificent Brihadeeswarar Temple in Thanjavur is completed, becoming a masterpiece of Dravidian architecture and a symbol of Chola power.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <div class="timeline-period">Pre-Kurukshetra War</div>
+          <h3>Peace Negotiations Fail</h3>
+          <p>Krishna's final peace mission to Hastinapura fails as Duryodhana refuses to grant the Pandavas even five villages, making war inevitable.</p>
+        </div>
+      </div>
+      
+      <!-- Timeline Item 9 -->
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <div class="timeline-period">1012-1044 CE</div>
+          <h3>Rajendra Chola I Reign</h3>
+          <p>Rajendra Chola I continues expansion, launches successful naval expeditions, and establishes a new capital at Gangaikonda Cholapuram.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <div class="timeline-period">Dvapara Yuga (Approx. 3100 BCE)</div>
+          <h3>Kurukshetra War</h3>
+          <p>The epic 18-day battle between Pandavas and Kauravas takes place, marking a pivotal moment in Indian history and mythology.</p>
+        </div>
+      </div>
+      
+      <!-- Timeline Item 10 -->
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <div class="timeline-period">1025 CE</div>
+          <h3>Rajendra's Naval Expedition</h3>
+          <p>Rajendra Chola I launches a successful naval expedition against the Srivijaya Empire, establishing Chola dominance in Southeast Asia.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <div class="timeline-period">Post-Kurukshetra Era</div>
+          <h3>Bhagavad Gita Revelation</h3>
+          <p>On the battlefield of Kurukshetra, Lord Krishna reveals the Bhagavad Gita to Arjuna, providing profound spiritual wisdom.</p>
+        </div>
+      </div>
+      
+      <!-- Timeline Item 11 -->
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <div class="timeline-period">Mid-10th Century</div>
+          <h3>Ponniyin Selvan Events</h3>
+          <p>The succession crisis following Sundara Chola's illness creates political turmoil in the Chola empire, as depicted in Kalki's novel.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <div class="timeline-period">Post-Kurukshetra Era</div>
+          <h3>Ashwamedha Yagna</h3>
+          <p>Yudhishthira performs the Ashwamedha Yagna to establish Pandava sovereignty over all Indian kingdoms after the war.</p>
+        </div>
+      </div>
+      
+      <!-- Timeline Item 12 -->
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <div class="timeline-period">1044-1052 CE</div>
+          <h3>Rajadhiraja Chola I Reign</h3>
+          <p>Rajadhiraja Chola I continues his father's expansionist policies and personally leads armies into battle, earning the title "Jayamkonda Chola".</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <div class="timeline-period">Post-War Period</div>
+          <h3>Pandava Rule</h3>
+          <p>The Pandavas rule for 36 years, establishing dharma and prosperity throughout their kingdom before renouncing the world.</p>
+        </div>
+      </div>
+      
+      <!-- Timeline Item 13 -->
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <div class="timeline-period">11th-13th Century CE</div>
+          <h3>Chola Cultural Legacy</h3>
+          <p>The Chola empire leaves a lasting legacy in art, architecture, and literature that influences South Indian culture for centuries.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <div class="timeline-period">Beginning of Kali Yuga</div>
+          <h3>Mahabharata Legacy</h3>
+          <p>The events of Mahabharata establish moral and philosophical foundations that shape Hindu thought and culture for millennia.</p>
+        </div>
+      </div>
+    </div>
+
+    <a href="index.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+  </div>
+</body>
+</html>
